@@ -205,6 +205,13 @@ model Counter {
   value Int    @default(0)
 }
 
+model SiteConfig {
+  id                   String @id @default("global")
+  paymentBankName      String @default("")
+  paymentBankAccount   String @default("")
+  paymentAccountHolder String @default("")
+}
+
 model ChatMessage {
   id             String   @id @default(cuid())
   customerId     String

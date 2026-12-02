@@ -63,6 +63,7 @@ export const ModelName = {
   LedgerEntry: 'LedgerEntry',
   Withdrawal: 'Withdrawal',
   Counter: 'Counter',
+  SiteConfig: 'SiteConfig',
   ChatMessage: 'ChatMessage'
 } as const
 
@@ -258,6 +259,16 @@ export const CounterScalarFieldEnum = {
 } as const
 
 export type CounterScalarFieldEnum = (typeof CounterScalarFieldEnum)[keyof typeof CounterScalarFieldEnum]
+
+
+export const SiteConfigScalarFieldEnum = {
+  id: 'id',
+  paymentBankName: 'paymentBankName',
+  paymentBankAccount: 'paymentBankAccount',
+  paymentAccountHolder: 'paymentAccountHolder'
+} as const
+
+export type SiteConfigScalarFieldEnum = (typeof SiteConfigScalarFieldEnum)[keyof typeof SiteConfigScalarFieldEnum]
 
 
 export const ChatMessageScalarFieldEnum = {

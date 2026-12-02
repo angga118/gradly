@@ -13,6 +13,7 @@ const NAV: PortalNavItem[] = [
   { href: "/admin/verifikasi", label: "Verifikasi", icon: "shield" },
   { href: "/admin/booking", label: "Booking", icon: "calendar" },
   { href: "/admin/penarikan", label: "Penarikan", icon: "bank" },
+  { href: "/admin/pengaturan", label: "Pengaturan", icon: "settings" },
 ];
 
 const META: Record<string, { title: string; subtitle: string }> = {
@@ -35,6 +36,10 @@ const META: Record<string, { title: string; subtitle: string }> = {
   "/admin/penarikan": {
     title: "Penarikan",
     subtitle: "Proses pengajuan pencairan dana fotografer",
+  },
+  "/admin/pengaturan": {
+    title: "Pengaturan",
+    subtitle: "Atur rekening pembayaran Gradly",
   },
 };
 

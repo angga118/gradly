@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGradly } from "@/lib/store";
-import { siteConfig } from "@/lib/site-config";
 import { formatDate, rupiah } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,15 +16,28 @@ import { PriceBreakdown } from "./price-breakdown";
 import { Reveal } from "./reveal";
 import { canUseSubsidy, computePricing } from "./pricing";
 
+const emptyPaymentSettings = { paymentBankName: "", paymentBankAccount: "", paymentAccountHolder: "" };
+
 export function BookingStepPayment() {
   const router = useRouter();
   const { session, draft, packageById, createBooking, attachPayment, resetDraft } =
     useGradly();
 
   const pkg = draft.packageId ? packageById(draft.packageId) : undefined;
+  const [siteConfig, setSiteConfig] = useState(emptyPaymentSettings);
   const [file, setFile] = useState<PickedFile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/site-config", { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Gagal memuat rekening pembayaran.");
+        return res.json() as Promise<{ settings: typeof emptyPaymentSettings }>;
+      })
+      .then((data) => setSiteConfig(data.settings))
+      .catch(() => undefined);
+  }, []);
 
   const subsidyEligible = canUseSubsidy(pkg, session?.subsidyValidUntil);
   const useSubsidy = Boolean(draft.useSubsidy && subsidyEligible);

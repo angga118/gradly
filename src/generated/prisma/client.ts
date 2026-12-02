@@ -24,7 +24,7 @@ export * as $Enums from './enums'
 export * from "./enums"
 /**
  * ## Prisma Client
- * 
+ *
  * Type-safe database client for TypeScript
  * @example
  * ```
@@ -101,6 +101,11 @@ export type Withdrawal = Prisma.WithdrawalModel
  * 
  */
 export type Counter = Prisma.CounterModel
+/**
+ * Model SiteConfig
+ *
+ */
+export type SiteConfig = Prisma.SiteConfigModel
 /**
  * Model ChatMessage
  * 
