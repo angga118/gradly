@@ -9,7 +9,7 @@ import { Field, Input } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icons";
 import { PasswordInput } from "@/components/ui/password-input";
 import { AuthShell } from "./auth-shell";
-import { roleHome } from "./role-home";
+import { roleHome } from "@/lib/role-home";
 
 export function MasukForm() {
   const router = useRouter();
@@ -19,7 +19,6 @@ export function MasukForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const searchParams = useSearchParams();
   const rawNext = searchParams.get("next");
@@ -29,12 +28,11 @@ export function MasukForm() {
     ? { text: testimonials[0].message, name: testimonials[0].clientName }
     : undefined;
 
-  // Setelah sesi terisi, arahkan ke tujuan (next atau beranda sesuai peran).
+  // Sudah masuk (mis. buka /masuk lagi atau baru selesai login) → langsung ke
+  // tujuan: `next` kalau ada, kalau tidak beranda sesuai peran. Tidak berhenti di form.
   useEffect(() => {
-    if (submitted && session) {
-      router.replace(next ?? roleHome(session.role));
-    }
-  }, [submitted, session, next, router]);
+    if (session) router.replace(next ?? roleHome(session.role));
+  }, [session, next, router]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -48,9 +46,7 @@ export function MasukForm() {
     setSubmitting(false);
     if (!res.ok) {
       setError(res.error ?? "Gagal masuk. Coba lagi.");
-      return;
     }
-    setSubmitted(true);
   }
 
   return (

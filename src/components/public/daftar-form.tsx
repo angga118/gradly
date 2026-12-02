@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGradly } from "@/lib/store";
 import type { Role } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -11,7 +11,7 @@ import { Field, Input } from "@/components/ui/field";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { PasswordInput } from "@/components/ui/password-input";
 import { AuthShell } from "./auth-shell";
-import { roleHome } from "./role-home";
+import { roleHome } from "@/lib/role-home";
 
 const ROLES: { value: Role; label: string; hint: string; icon: IconName }[] = [
   {
@@ -40,7 +40,7 @@ const EMPTY: FormState = { name: "", email: "", password: "", phone: "", city: "
 
 export function DaftarForm() {
   const router = useRouter();
-  const { register, testimonials } = useGradly();
+  const { register, testimonials, session } = useGradly();
 
   const [form, setForm] = useState<FormState>(EMPTY);
   const [role, setRole] = useState<Role>("user");
@@ -53,6 +53,11 @@ export function DaftarForm() {
   const quote = picked
     ? { text: picked.message, name: picked.clientName }
     : undefined;
+
+  // Sudah masuk → jangan berhenti di form daftar, langsung ke beranda sesuai peran.
+  useEffect(() => {
+    if (session) router.replace(roleHome(session.role));
+  }, [session, router]);
 
   function set<K extends keyof FormState>(key: K, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -93,9 +98,7 @@ export function DaftarForm() {
 
     if (!res.ok) {
       setFormError(res.error ?? "Pendaftaran gagal. Coba lagi.");
-      return;
     }
-    router.replace(roleHome(role));
   }
 
   return (
