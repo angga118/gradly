@@ -143,7 +143,7 @@ export function Landing() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base text-ink/70 sm:text-lg">
-              Gradly mempertemukanmu dengan fotografer wisuda pilihan di Bandung —
+              Gradly mempertemukanmu dengan fotografer wisuda pilihan di Surabaya —
               lengkap dengan program subsidi untuk pemegang SKTM dan penerima KIP-K.
             </p>
 

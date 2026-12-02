@@ -28,7 +28,7 @@ export function DistributionDonut({
   let offset = 0;
 
   return (
-    <div className={cn("flex flex-col items-center gap-6 sm:flex-row", className)}>
+    <div className={cn("flex w-full flex-col items-center gap-5", className)}>
       <div className="relative h-40 w-40 shrink-0">
         <svg viewBox="0 0 140 140" className="h-full w-full -rotate-90">
           <circle
@@ -68,20 +68,18 @@ export function DistributionDonut({
         </div>
       </div>
 
-      <ul className="w-full space-y-3">
+      <ul className="w-full min-w-0 space-y-3">
         {slices.map((s) => {
           const pct = total > 0 ? Math.round((s.value / total) * 100) : 0;
           return (
-            <li key={s.label}>
-              <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="inline-flex items-center gap-2">
-                  <span className={cn("h-2.5 w-2.5 rounded-full", s.className)} />
-                  {s.label}
-                </span>
-                <span className="tabular-nums text-ink/70">
-                  {s.value} klien · {pct}%
-                </span>
+            <li key={s.label} className="min-w-0">
+              <div className="flex items-center gap-2 text-sm">
+                <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", s.className)} />
+                <span className="min-w-0 truncate font-medium">{s.label}</span>
               </div>
+              <p className="mt-0.5 pl-[18px] text-xs tabular-nums text-ink/70">
+                {s.value} klien · {pct}%
+              </p>
               <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-ink/10">
                 <div
                   className={cn("h-full rounded-full", s.className)}
