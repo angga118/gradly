@@ -18,6 +18,7 @@ import { PackageBanner } from "./package-banner";
 import { PriceBreakdown } from "./price-breakdown";
 import { Reveal } from "./reveal";
 import { canUseSubsidy, computePricing } from "./pricing";
+import { contributionFor, subsidyFor } from "@/lib/rules";
 
 export function BookingStepPrice() {
   const params = useSearchParams();
@@ -54,7 +55,7 @@ export function BookingStepPrice() {
     if (!subsidyEligible && draft.useSubsidy) setDraft({ useSubsidy: false });
   }, [subsidyEligible, draft.useSubsidy, setDraft]);
 
-  const { price, contribution, total, subsidyApplies } = computePricing(pkg, useSubsidy);
+  const { price, total, subsidyApplies, nominalSubsidy } = computePricing(pkg, useSubsidy);
 
   const header = (
     <>
@@ -112,6 +113,7 @@ export function BookingStepPrice() {
                 {subsidyEligible ? <Chip tone="sage">Bisa subsidi</Chip> : null}
               </div>
               <p className="mt-2 text-sm text-ink/65">{pkg.description}</p>
+              {pkg.duration ? <p className="mt-1 text-xs text-ink/55">Durasi {pkg.duration}</p> : null}
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                 {pkg.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-ink/75">
@@ -155,13 +157,13 @@ export function BookingStepPrice() {
             <div className="mt-4">
               <PriceBreakdown
                 price={price}
-                contribution={contribution}
                 total={total}
                 subsidyApplies={subsidyApplies}
+                nominalSubsidy={nominalSubsidy}
                 note={
                   subsidyApplies
-                    ? "Kamu memakai harga subsidi terverifikasi. Kontribusi 5% dibebaskan."
-                    : "Kontribusi 5% membantu klien subsidi lain mendapat harga lebih ringan."
+                    ? "Subsidi sebesar 40% dari harga dasar, maksimal Rp 80.000."
+                    : "Harga reguler sudah termasuk kontribusi 5% untuk dana subsidi."
                 }
               />
             </div>
@@ -226,19 +228,14 @@ function SubsidyToggle({
 }: {
   eligible: boolean;
   active: boolean;
-  pkg: { price: number; subsidyPrice: number | null };
+  pkg: { basePrice: number };
   sessionVerified: boolean;
   onToggle: () => void;
 }) {
-  const savings =
-    pkg.subsidyPrice != null
-      ? pkg.price + Math.round(pkg.price * 0.05) - pkg.subsidyPrice
-      : 0;
+  const savings = contributionFor(pkg.basePrice) + subsidyFor(pkg.basePrice);
 
   let helper: React.ReactNode;
-  if (pkg.subsidyPrice == null) {
-    helper = "Paket ini tidak menyediakan harga subsidi.";
-  } else if (!sessionVerified) {
+  if (!sessionVerified) {
     helper = (
       <>
         Verifikasi SKTM atau KIP-K dulu untuk memakai harga subsidi.{" "}

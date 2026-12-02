@@ -27,13 +27,11 @@ export type AggregatePackage = {
 }
 
 export type PackageAvgAggregateOutputType = {
-  price: number | null
-  subsidyPrice: number | null
+  basePrice: number | null
 }
 
 export type PackageSumAggregateOutputType = {
-  price: number | null
-  subsidyPrice: number | null
+  basePrice: number | null
 }
 
 export type PackageMinAggregateOutputType = {
@@ -41,8 +39,8 @@ export type PackageMinAggregateOutputType = {
   photographerId: string | null
   name: string | null
   description: string | null
-  price: number | null
-  subsidyPrice: number | null
+  duration: string | null
+  basePrice: number | null
   subsidyEnabled: boolean | null
   kipkOnly: boolean | null
   features: string | null
@@ -55,8 +53,8 @@ export type PackageMaxAggregateOutputType = {
   photographerId: string | null
   name: string | null
   description: string | null
-  price: number | null
-  subsidyPrice: number | null
+  duration: string | null
+  basePrice: number | null
   subsidyEnabled: boolean | null
   kipkOnly: boolean | null
   features: string | null
@@ -69,8 +67,8 @@ export type PackageCountAggregateOutputType = {
   photographerId: number
   name: number
   description: number
-  price: number
-  subsidyPrice: number
+  duration: number
+  basePrice: number
   subsidyEnabled: number
   kipkOnly: number
   features: number
@@ -81,13 +79,11 @@ export type PackageCountAggregateOutputType = {
 
 
 export type PackageAvgAggregateInputType = {
-  price?: true
-  subsidyPrice?: true
+  basePrice?: true
 }
 
 export type PackageSumAggregateInputType = {
-  price?: true
-  subsidyPrice?: true
+  basePrice?: true
 }
 
 export type PackageMinAggregateInputType = {
@@ -95,8 +91,8 @@ export type PackageMinAggregateInputType = {
   photographerId?: true
   name?: true
   description?: true
-  price?: true
-  subsidyPrice?: true
+  duration?: true
+  basePrice?: true
   subsidyEnabled?: true
   kipkOnly?: true
   features?: true
@@ -109,8 +105,8 @@ export type PackageMaxAggregateInputType = {
   photographerId?: true
   name?: true
   description?: true
-  price?: true
-  subsidyPrice?: true
+  duration?: true
+  basePrice?: true
   subsidyEnabled?: true
   kipkOnly?: true
   features?: true
@@ -123,8 +119,8 @@ export type PackageCountAggregateInputType = {
   photographerId?: true
   name?: true
   description?: true
-  price?: true
-  subsidyPrice?: true
+  duration?: true
+  basePrice?: true
   subsidyEnabled?: true
   kipkOnly?: true
   features?: true
@@ -224,8 +220,8 @@ export type PackageGroupByOutputType = {
   photographerId: string
   name: string
   description: string
-  price: number
-  subsidyPrice: number | null
+  duration: string
+  basePrice: number
   subsidyEnabled: boolean
   kipkOnly: boolean
   features: string
@@ -261,8 +257,8 @@ export type PackageWhereInput = {
   photographerId?: Prisma.StringFilter<"Package"> | string
   name?: Prisma.StringFilter<"Package"> | string
   description?: Prisma.StringFilter<"Package"> | string
-  price?: Prisma.IntFilter<"Package"> | number
-  subsidyPrice?: Prisma.IntNullableFilter<"Package"> | number | null
+  duration?: Prisma.StringFilter<"Package"> | string
+  basePrice?: Prisma.IntFilter<"Package"> | number
   subsidyEnabled?: Prisma.BoolFilter<"Package"> | boolean
   kipkOnly?: Prisma.BoolFilter<"Package"> | boolean
   features?: Prisma.StringFilter<"Package"> | string
@@ -277,8 +273,8 @@ export type PackageOrderByWithRelationInput = {
   photographerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
   subsidyEnabled?: Prisma.SortOrder
   kipkOnly?: Prisma.SortOrder
   features?: Prisma.SortOrder
@@ -296,8 +292,8 @@ export type PackageWhereUniqueInput = Prisma.AtLeast<{
   photographerId?: Prisma.StringFilter<"Package"> | string
   name?: Prisma.StringFilter<"Package"> | string
   description?: Prisma.StringFilter<"Package"> | string
-  price?: Prisma.IntFilter<"Package"> | number
-  subsidyPrice?: Prisma.IntNullableFilter<"Package"> | number | null
+  duration?: Prisma.StringFilter<"Package"> | string
+  basePrice?: Prisma.IntFilter<"Package"> | number
   subsidyEnabled?: Prisma.BoolFilter<"Package"> | boolean
   kipkOnly?: Prisma.BoolFilter<"Package"> | boolean
   features?: Prisma.StringFilter<"Package"> | string
@@ -312,8 +308,8 @@ export type PackageOrderByWithAggregationInput = {
   photographerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
   subsidyEnabled?: Prisma.SortOrder
   kipkOnly?: Prisma.SortOrder
   features?: Prisma.SortOrder
@@ -334,8 +330,8 @@ export type PackageScalarWhereWithAggregatesInput = {
   photographerId?: Prisma.StringWithAggregatesFilter<"Package"> | string
   name?: Prisma.StringWithAggregatesFilter<"Package"> | string
   description?: Prisma.StringWithAggregatesFilter<"Package"> | string
-  price?: Prisma.IntWithAggregatesFilter<"Package"> | number
-  subsidyPrice?: Prisma.IntNullableWithAggregatesFilter<"Package"> | number | null
+  duration?: Prisma.StringWithAggregatesFilter<"Package"> | string
+  basePrice?: Prisma.IntWithAggregatesFilter<"Package"> | number
   subsidyEnabled?: Prisma.BoolWithAggregatesFilter<"Package"> | boolean
   kipkOnly?: Prisma.BoolWithAggregatesFilter<"Package"> | boolean
   features?: Prisma.StringWithAggregatesFilter<"Package"> | string
@@ -347,8 +343,8 @@ export type PackageCreateInput = {
   id?: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -363,8 +359,8 @@ export type PackageUncheckedCreateInput = {
   photographerId: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -377,8 +373,8 @@ export type PackageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -393,8 +389,8 @@ export type PackageUncheckedUpdateInput = {
   photographerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -408,8 +404,8 @@ export type PackageCreateManyInput = {
   photographerId: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -421,8 +417,8 @@ export type PackageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -435,8 +431,8 @@ export type PackageUncheckedUpdateManyInput = {
   photographerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -459,8 +455,8 @@ export type PackageCountOrderByAggregateInput = {
   photographerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
   subsidyEnabled?: Prisma.SortOrder
   kipkOnly?: Prisma.SortOrder
   features?: Prisma.SortOrder
@@ -469,8 +465,7 @@ export type PackageCountOrderByAggregateInput = {
 }
 
 export type PackageAvgOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
 }
 
 export type PackageMaxOrderByAggregateInput = {
@@ -478,8 +473,8 @@ export type PackageMaxOrderByAggregateInput = {
   photographerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
   subsidyEnabled?: Prisma.SortOrder
   kipkOnly?: Prisma.SortOrder
   features?: Prisma.SortOrder
@@ -492,8 +487,8 @@ export type PackageMinOrderByAggregateInput = {
   photographerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrder
+  duration?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
   subsidyEnabled?: Prisma.SortOrder
   kipkOnly?: Prisma.SortOrder
   features?: Prisma.SortOrder
@@ -502,8 +497,7 @@ export type PackageMinOrderByAggregateInput = {
 }
 
 export type PackageSumOrderByAggregateInput = {
-  price?: Prisma.SortOrder
-  subsidyPrice?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
 }
 
 export type PackageScalarRelationFilter = {
@@ -553,14 +547,6 @@ export type PackageUncheckedUpdateManyWithoutPhotographerNestedInput = {
   deleteMany?: Prisma.PackageScalarWhereInput | Prisma.PackageScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PackageCreateNestedOneWithoutBookingsInput = {
   create?: Prisma.XOR<Prisma.PackageCreateWithoutBookingsInput, Prisma.PackageUncheckedCreateWithoutBookingsInput>
   connectOrCreate?: Prisma.PackageCreateOrConnectWithoutBookingsInput
@@ -579,8 +565,8 @@ export type PackageCreateWithoutPhotographerInput = {
   id?: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -593,8 +579,8 @@ export type PackageUncheckedCreateWithoutPhotographerInput = {
   id?: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -637,8 +623,8 @@ export type PackageScalarWhereInput = {
   photographerId?: Prisma.StringFilter<"Package"> | string
   name?: Prisma.StringFilter<"Package"> | string
   description?: Prisma.StringFilter<"Package"> | string
-  price?: Prisma.IntFilter<"Package"> | number
-  subsidyPrice?: Prisma.IntNullableFilter<"Package"> | number | null
+  duration?: Prisma.StringFilter<"Package"> | string
+  basePrice?: Prisma.IntFilter<"Package"> | number
   subsidyEnabled?: Prisma.BoolFilter<"Package"> | boolean
   kipkOnly?: Prisma.BoolFilter<"Package"> | boolean
   features?: Prisma.StringFilter<"Package"> | string
@@ -650,8 +636,8 @@ export type PackageCreateWithoutBookingsInput = {
   id?: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -665,8 +651,8 @@ export type PackageUncheckedCreateWithoutBookingsInput = {
   photographerId: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -694,8 +680,8 @@ export type PackageUpdateWithoutBookingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -709,8 +695,8 @@ export type PackageUncheckedUpdateWithoutBookingsInput = {
   photographerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -722,8 +708,8 @@ export type PackageCreateManyPhotographerInput = {
   id?: string
   name: string
   description?: string
-  price: number
-  subsidyPrice?: number | null
+  duration?: string
+  basePrice: number
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: string
@@ -735,8 +721,8 @@ export type PackageUpdateWithoutPhotographerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -749,8 +735,8 @@ export type PackageUncheckedUpdateWithoutPhotographerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -763,8 +749,8 @@ export type PackageUncheckedUpdateManyWithoutPhotographerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  subsidyPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  duration?: Prisma.StringFieldUpdateOperationsInput | string
+  basePrice?: Prisma.IntFieldUpdateOperationsInput | number
   subsidyEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   kipkOnly?: Prisma.BoolFieldUpdateOperationsInput | boolean
   features?: Prisma.StringFieldUpdateOperationsInput | string
@@ -808,8 +794,8 @@ export type PackageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   photographerId?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  subsidyPrice?: boolean
+  duration?: boolean
+  basePrice?: boolean
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: boolean
@@ -825,8 +811,8 @@ export type PackageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   photographerId?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  subsidyPrice?: boolean
+  duration?: boolean
+  basePrice?: boolean
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: boolean
@@ -840,8 +826,8 @@ export type PackageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   photographerId?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  subsidyPrice?: boolean
+  duration?: boolean
+  basePrice?: boolean
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: boolean
@@ -855,8 +841,8 @@ export type PackageSelectScalar = {
   photographerId?: boolean
   name?: boolean
   description?: boolean
-  price?: boolean
-  subsidyPrice?: boolean
+  duration?: boolean
+  basePrice?: boolean
   subsidyEnabled?: boolean
   kipkOnly?: boolean
   features?: boolean
@@ -864,7 +850,7 @@ export type PackageSelectScalar = {
   popular?: boolean
 }
 
-export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "photographerId" | "name" | "description" | "price" | "subsidyPrice" | "subsidyEnabled" | "kipkOnly" | "features" | "isActive" | "popular", ExtArgs["result"]["package"]>
+export type PackageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "photographerId" | "name" | "description" | "duration" | "basePrice" | "subsidyEnabled" | "kipkOnly" | "features" | "isActive" | "popular", ExtArgs["result"]["package"]>
 export type PackageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   photographer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   bookings?: boolean | Prisma.Package$bookingsArgs<ExtArgs>
@@ -888,8 +874,8 @@ export type $PackagePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     photographerId: string
     name: string
     description: string
-    price: number
-    subsidyPrice: number | null
+    duration: string
+    basePrice: number
     subsidyEnabled: boolean
     kipkOnly: boolean
     features: string
@@ -1324,8 +1310,8 @@ export interface PackageFieldRefs {
   readonly photographerId: Prisma.FieldRef<"Package", 'String'>
   readonly name: Prisma.FieldRef<"Package", 'String'>
   readonly description: Prisma.FieldRef<"Package", 'String'>
-  readonly price: Prisma.FieldRef<"Package", 'Int'>
-  readonly subsidyPrice: Prisma.FieldRef<"Package", 'Int'>
+  readonly duration: Prisma.FieldRef<"Package", 'String'>
+  readonly basePrice: Prisma.FieldRef<"Package", 'Int'>
   readonly subsidyEnabled: Prisma.FieldRef<"Package", 'Boolean'>
   readonly kipkOnly: Prisma.FieldRef<"Package", 'Boolean'>
   readonly features: Prisma.FieldRef<"Package", 'String'>

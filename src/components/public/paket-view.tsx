@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useGradly } from "@/lib/store";
 import { seedPackages, seedUsers } from "@/lib/mock-data";
 import { rupiah } from "@/lib/format";
+import { contributionFor, SUBSIDY_MAX_PACKAGE_PRICE } from "@/lib/rules";
 import { Select } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icons";
 import { EmptyState } from "@/components/ui/misc";
@@ -48,22 +49,25 @@ export function PaketView() {
 
   const visible = useMemo(() => {
     let list = active;
-    if (filter === "subsidi") list = list.filter((p) => p.subsidyEnabled);
-    if (filter === "murah") list = list.filter((p) => p.price < 1_000_000);
+    if (filter === "subsidi") list = list.filter((p) => p.subsidyEnabled && !p.kipkOnly && p.basePrice <= SUBSIDY_MAX_PACKAGE_PRICE);
+    if (filter === "murah") list = list.filter((p) => p.basePrice < 1_000_000);
     if (fotograferId !== "semua") {
       list = list.filter((p) => p.photographerId === fotograferId);
     }
 
     return [...list].sort((a, b) => {
-      if (sort === "termurah") return a.price - b.price;
-      if (sort === "termahal") return b.price - a.price;
-      return Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || a.price - b.price;
+      if (sort === "termurah") return a.basePrice - b.basePrice;
+      if (sort === "termahal") return b.basePrice - a.basePrice;
+      return Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || a.basePrice - b.basePrice;
     });
   }, [active, filter, sort, fotograferId]);
 
   const cheapest = active.reduce(
-    (min, p) => (p.price < min ? p.price : min),
-    active[0]?.price ?? 0,
+    (min, p) => {
+      const finalPrice = p.basePrice + contributionFor(p.basePrice);
+      return finalPrice < min ? finalPrice : min;
+    },
+    active.length ? active[0].basePrice + contributionFor(active[0].basePrice) : 0,
   );
 
   return (
@@ -143,8 +147,8 @@ export function PaketView() {
         <div className="mt-12 flex items-start gap-3 rounded-[var(--radius-card)] border border-ink/10 bg-butter/40 p-5 text-sm text-ink/75">
           <Icon name="info" size={18} className="mt-0.5 shrink-0 text-ink/60" />
           <p>
-            Paket dengan harga di atas <strong>Rp 1 juta</strong> tidak ikut program
-            subsidi. Untuk harga subsidi, ajukan verifikasi SKTM atau KIP-K lebih dulu
+            Hanya paket dengan harga dasar maksimal <strong>Rp 250.000</strong> yang ikut program
+            subsidi. Untuk memakai subsidi, ajukan verifikasi SKTM atau KIP-K lebih dulu
             lewat halaman{" "}
             <Link href="/subsidi" className="font-medium underline underline-offset-4">
               Program Subsidi

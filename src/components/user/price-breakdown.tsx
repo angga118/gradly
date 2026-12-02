@@ -1,32 +1,31 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
 import { rupiah } from "@/lib/format";
 
 export function PriceBreakdown({
   price,
-  contribution,
   total,
   subsidyApplies,
+  nominalSubsidy = 0,
   note,
 }: {
   price: number;
-  contribution: number;
   total: number;
   subsidyApplies: boolean;
+  nominalSubsidy?: number;
   note?: ReactNode;
 }) {
   return (
     <dl className="space-y-3 text-sm">
       <div className="flex items-baseline justify-between gap-4">
-        <dt className="text-ink/65">Harga paket</dt>
+        <dt className="text-ink/65">Harga dasar</dt>
         <dd className="font-medium">{rupiah(price)}</dd>
       </div>
-      <div className="flex items-baseline justify-between gap-4">
-        <dt className="text-ink/65">Kontribusi subsidi (5%)</dt>
-        <dd className={cn("font-medium", subsidyApplies && "text-success")}>
-          {subsidyApplies ? "Rp 0 · dibebaskan" : rupiah(contribution)}
-        </dd>
-      </div>
+      {subsidyApplies ? (
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-ink/65">Subsidi program</dt>
+          <dd className="font-medium text-success">−{rupiah(nominalSubsidy)}</dd>
+        </div>
+      ) : null}
       <div className="h-px bg-ink/10" />
       <div className="flex items-baseline justify-between gap-4">
         <dt className="font-medium">Total bayar</dt>

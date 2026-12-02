@@ -54,8 +54,8 @@ export interface Package {
   photographerId: string;
   name: string;
   description: string;
-  price: number;
-  subsidyPrice: number | null;
+  duration?: string;
+  basePrice: number;
   subsidyEnabled: boolean;
   /** Reserved for verified KIP-K recipients only. */
   kipkOnly: boolean;
@@ -149,7 +149,7 @@ export interface LedgerEntry {
   id: string;
   /** Null for fund top-ups (outside capital), which belong to no booking. */
   bookingId: string | null;
-  type: "contribution" | "distribution" | "payout" | "topup";
+  type: "contribution" | "distribution" | "payout" | "topup" | "subsidy" | "fee";
   amount: number;
   label: string;
   createdAt: string;

@@ -41,7 +41,7 @@ export function BookingStepEvent() {
 
   const subsidyEligible = canUseSubsidy(pkg, session?.subsidyValidUntil);
   const useSubsidy = Boolean(draft.useSubsidy && subsidyEligible);
-  const { price, contribution, total, subsidyApplies } = computePricing(pkg, useSubsidy);
+  const { price, total, subsidyApplies, nominalSubsidy } = computePricing(pkg, useSubsidy);
 
   function set<K extends keyof typeof form>(key: K, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -250,9 +250,9 @@ export function BookingStepEvent() {
               <div className="mt-4">
                 <PriceBreakdown
                   price={price}
-                  contribution={contribution}
                   total={total}
                   subsidyApplies={subsidyApplies}
+                  nominalSubsidy={nominalSubsidy}
                 />
               </div>
             </div>

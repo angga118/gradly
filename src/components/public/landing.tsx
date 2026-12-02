@@ -10,6 +10,7 @@ import {
   seedUsers,
 } from "@/lib/mock-data";
 import { rupiah, rupiahShort } from "@/lib/format";
+import { contributionFor } from "@/lib/rules";
 import { coverForClient, coverForPhotographer } from "@/lib/seed-media";
 import { Button } from "@/components/ui/button";
 import { FileImage } from "@/components/ui/file-image";
@@ -133,7 +134,7 @@ export function Landing() {
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-ink shadow-soft">
               <span className="flex h-2 w-2 rounded-full bg-butter-deep" />
-              Program subsidi hingga 60% lebih hemat
+              Subsidi hingga Rp 80.000 per paket
             </div>
 
             <h1 className="mt-6 font-serif text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-[3.75rem]">
@@ -222,7 +223,7 @@ export function Landing() {
                     Mulai dari
                   </p>
                   <p className="mt-1 font-serif text-2xl leading-none">
-                    {rupiah(harapan.price)}
+                    {rupiah(harapan.basePrice + contributionFor(harapan.basePrice))}
                   </p>
                   <div className="mt-2">
                     <Chip tone="butter">{harapan.name} · KIP-K</Chip>
@@ -316,7 +317,7 @@ export function Landing() {
             <Chip tone="ink">Program subsidi</Chip>
             <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
               Harga wisuda bisa{" "}
-              <span className="italic">hingga 60% lebih ringan</span>.
+              <span className="italic">potongan hingga Rp 80.000</span>.
             </h2>
             <p className="mt-4 max-w-lg text-base text-ink/70">
               Setiap klien reguler menambahkan kontribusi 5% dari harga paket. Dana itu
@@ -380,7 +381,7 @@ export function Landing() {
                 <div>
                   <p className="text-xs text-ink/50">Paket KIP-K</p>
                   <p className="mt-1 font-serif text-xl">
-                    {harapan ? rupiah(harapan.price) : "Belum tersedia"}
+                    {harapan ? rupiah(harapan.basePrice + contributionFor(harapan.basePrice)) : "Belum tersedia"}
                   </p>
                 </div>
               </div>

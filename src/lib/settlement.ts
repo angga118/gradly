@@ -1,5 +1,5 @@
 import type { Prisma } from "@/generated/prisma/client"
-import { photographerNet } from "@/lib/rules"
+import { photographerNet, platformFeeFor, subsidyFor } from "@/lib/rules"
 
 /**
  * Recognize revenue at settlement: write the booking's ledger entries once the
@@ -22,14 +22,12 @@ export async function settleBooking(
 
   const subsidized = booking.subsidized
   if (subsidized) {
-    // Platform fee also applies to subsidy bookings — the photographer nets the price minus commission.
-    await tx.ledgerEntry.create({
-      data: {
-        bookingId,
-        type: "distribution",
-        amount: photographerNet(booking.price),
-        label: `Kompensasi subsidi · ${booking.package.name}`,
-      },
+    await tx.ledgerEntry.createMany({
+      data: [
+        { bookingId, type: "payout", amount: photographerNet(booking.price), label: `Pendapatan sesi · ${booking.package.name}` },
+        { bookingId, type: "fee", amount: platformFeeFor(booking.price), label: `Komisi Gradly 10% · ${booking.package.name}` },
+        { bookingId, type: "subsidy", amount: subsidyFor(booking.price), label: `Subsidi klien · ${booking.package.name}` },
+      ],
     })
     return true
   }
@@ -47,6 +45,12 @@ export async function settleBooking(
         type: "contribution",
         amount: booking.contribution,
         label: `Kontribusi subsidi 5% · ${booking.package.name}`,
+      },
+      {
+        bookingId,
+        type: "fee",
+        amount: platformFeeFor(booking.price),
+        label: `Komisi Gradly 10% · ${booking.package.name}`,
       },
     ],
   })

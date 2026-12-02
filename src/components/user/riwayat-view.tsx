@@ -5,6 +5,7 @@ import type { Booking, BookingStatus } from "@/lib/types";
 import { useGradly } from "@/lib/store";
 import { cn } from "@/lib/cn";
 import { formatDate, formatDateTime, rupiah } from "@/lib/format";
+import { subsidyFor } from "@/lib/rules";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FileThumb } from "@/components/ui/file-image";
@@ -176,13 +177,10 @@ function BookingRow({
                 </p>
                 <div className="mt-3 space-y-2 text-sm">
                   <div className="flex justify-between gap-4">
-                    <span className="text-ink/65">Harga paket</span>
+                    <span className="text-ink/65">Harga dasar</span>
                     <span className="font-medium">{rupiah(booking.price)}</span>
                   </div>
-                  <div className="flex justify-between gap-4">
-                    <span className="text-ink/65">Kontribusi 5%</span>
-                    <span className="font-medium">{rupiah(booking.contribution)}</span>
-                  </div>
+                  {booking.subsidized ? <div className="flex justify-between gap-4"><span className="text-ink/65">Subsidi program</span><span className="font-medium text-success">−{rupiah(subsidyFor(booking.price))}</span></div> : null}
                   <div className="flex justify-between gap-4 border-t border-ink/10 pt-2">
                     <span>Total</span>
                     <span className="font-serif">{rupiah(booking.total)}</span>

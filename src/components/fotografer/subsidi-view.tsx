@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useGradly } from "@/lib/store";
 import { formatDate, rupiah, rupiahShort } from "@/lib/format";
+import { photographerNet } from "@/lib/rules";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -115,7 +116,7 @@ export default function SubsidiFotografer() {
                       </dd>
                     </div>
                     <div className="min-w-0">
-                      <dt className="text-xs text-ink/50">Tarif subsidi</dt>
+                      <dt className="text-xs text-ink/50">Harga dasar</dt>
                       <dd className="mt-0.5 truncate font-medium">
                         {rupiah(b.price)}
                       </dd>
@@ -125,7 +126,7 @@ export default function SubsidiFotografer() {
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ink/8 pt-4">
                     <Chip tone="butter">
                       <Icon name="heart" size={14} />
-                      Kompensasi {rupiah(b.price)}
+                      Pendapatan bersih {rupiah(photographerNet(b.price))}
                     </Chip>
                     <div className="flex gap-2">
                       <Button

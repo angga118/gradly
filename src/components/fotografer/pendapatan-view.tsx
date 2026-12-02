@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useGradly } from "@/lib/store";
-import { lastMonthKeys, monthlyRevenue, PLATFORM_FEE } from "@/lib/stats";
+import { lastMonthKeys, monthlyRevenue } from "@/lib/stats";
 import { formatDateTime, monthKey, monthLabel, rupiah, rupiahShort } from "@/lib/format";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,9 @@ export default function PendapatanFotografer() {
   const revenue =
     chartData.find((m) => m.key === currentMonth) ?? chartData[chartData.length - 1];
   const totalMonth = revenue.reguler + revenue.subsidi;
-  const commission = Math.round(totalMonth * PLATFORM_FEE);
+  const commission = ledger
+    .filter((entry) => entry.type === "fee" && monthKey(entry.createdAt) === currentMonth)
+    .reduce((sum, entry) => sum + entry.amount, 0);
 
   // honey: mirrors the server rule in src/app/api/withdrawals/route.ts —
   // available = Σ(payout + distribution) for this photographer's bookings − Σ(withdrawals).

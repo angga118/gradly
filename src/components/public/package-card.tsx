@@ -9,11 +9,11 @@ import { Icon } from "@/components/ui/icons";
 import { PhotoTile } from "@/components/public/photo-tile";
 import { cn } from "@/lib/cn";
 import { rupiah } from "@/lib/format";
+import { contributionFor, SUBSIDY_MAX_PACKAGE_PRICE } from "@/lib/rules";
 import type { Package } from "@/lib/types";
 
 /**
- * Kartu paket untuk katalog publik. Harga subsidi ditampilkan menonjol
- * hanya bila fotografer menyetel `subsidyPrice`.
+ * Kartu paket untuk katalog publik menampilkan harga reguler final.
  */
 export function PackageCard({
   pkg,
@@ -24,7 +24,7 @@ export function PackageCard({
 }) {
   const { userById, portfolio } = useGradly();
   const photographer = userById(pkg.photographerId);
-  const hasSubsidy = pkg.subsidyEnabled && pkg.subsidyPrice != null;
+  const hasSubsidy = pkg.subsidyEnabled && !pkg.kipkOnly && pkg.basePrice <= SUBSIDY_MAX_PACKAGE_PRICE;
   const popular = Boolean(pkg.popular);
   const coverKey = coverForPhotographer(portfolio, pkg.photographerId);
   const cover = portfolio.find(
@@ -72,24 +72,16 @@ export function PackageCard({
       ) : null}
 
       <p className="mt-2 text-sm text-ink/65">{pkg.description}</p>
+      {pkg.duration ? <p className="mt-2 text-xs text-ink/55">Durasi {pkg.duration}</p> : null}
 
       <div className="mt-5 border-y border-ink/10 py-4">
-        {hasSubsidy && pkg.subsidyPrice != null ? (
-          <div className="flex items-end gap-2">
-            <span className="font-serif text-3xl leading-none">
-              {rupiah(pkg.subsidyPrice)}
-            </span>
-            <span className="pb-0.5 text-xs text-ink/55">untuk penerima subsidi</span>
-          </div>
-        ) : (
-          <span className="font-serif text-3xl leading-none">{rupiah(pkg.price)}</span>
-        )}
+        <span className="font-serif text-3xl leading-none">{rupiah(pkg.basePrice + contributionFor(pkg.basePrice))}</span>
         <p className="mt-1.5 text-xs text-ink/55">
           {pkg.kipkOnly
-            ? "Khusus penerima KIP-K terverifikasi · belum termasuk kontribusi 5%"
+            ? "Khusus penerima KIP-K terverifikasi"
             : hasSubsidy
-              ? "Wajib verifikasi SKTM atau KIP-K"
-              : "Belum termasuk kontribusi subsidi 5%"}
+              ? "Harga reguler sudah termasuk kontribusi program"
+              : "Harga final"}
         </p>
       </div>
 

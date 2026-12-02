@@ -67,7 +67,7 @@ export function SubsidiView() {
             </h1>
             <p className="mt-5 text-base text-ink/70 sm:text-lg">
               Lewat dana yang dikumpulkan dari klien reguler, pemegang SKTM dan penerima
-              KIP-K bisa menikmati sesi foto dengan harga hingga 60% lebih ringan.
+              KIP-K bisa menikmati subsidi hingga Rp 80.000 per paket.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/subsidi/ajukan" size="lg">
@@ -214,7 +214,7 @@ export function SubsidiView() {
               <p className="mt-3 text-sm text-paper/70">{harapan.description}</p>
               <div className="mt-6 flex items-end gap-2">
                 <span className="font-serif text-4xl leading-none text-paper">
-                  {rupiah(harapan.price)}
+                  {rupiah(harapan.basePrice)}
                 </span>
                 <span className="pb-1 text-xs text-paper/60">/ sesi</span>
               </div>

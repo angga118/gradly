@@ -7,8 +7,7 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icons";
 import { Toggle } from "./toggle";
 import type { Package } from "@/lib/types";
-
-const SUBSIDY_LIMIT = 1_000_000;
+import { SUBSIDY_MAX_PACKAGE_PRICE } from "@/lib/rules";
 
 function newPackageId() {
   return `pk_${Math.random().toString(36).slice(2, 10)}`;
@@ -29,8 +28,8 @@ export function PackageFormModal({
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [price, setPrice] = useState("");
-  const [subsidyPrice, setSubsidyPrice] = useState("");
+  const [duration, setDuration] = useState("");
+  const [basePrice, setBasePrice] = useState("");
   const [subsidyEnabled, setSubsidyEnabled] = useState(false);
   const [kipkOnly, setKipkOnly] = useState(false);
   const [features, setFeatures] = useState<string[]>([""]);
@@ -47,10 +46,8 @@ export function PackageFormModal({
     if (open) {
       setName(initial?.name ?? "");
       setDescription(initial?.description ?? "");
-      setPrice(initial ? String(initial.price) : "");
-      setSubsidyPrice(
-        initial?.subsidyPrice != null ? String(initial.subsidyPrice) : "",
-      );
+      setDuration(initial?.duration ?? "");
+      setBasePrice(initial ? String(initial.basePrice) : "");
       setSubsidyEnabled(initial?.subsidyEnabled ?? false);
       setKipkOnly(initial?.kipkOnly ?? false);
       setFeatures(initial && initial.features.length ? initial.features : [""]);
@@ -59,8 +56,8 @@ export function PackageFormModal({
     }
   }
 
-  const priceNum = Number(price) || 0;
-  const subsidyBlocked = priceNum > SUBSIDY_LIMIT;
+  const priceNum = Number(basePrice) || 0;
+  const subsidyBlocked = priceNum > SUBSIDY_MAX_PACKAGE_PRICE;
 
   const [prevBlocked, setPrevBlocked] = useState(false);
   if (subsidyBlocked !== prevBlocked) {
@@ -88,25 +85,13 @@ export function PackageFormModal({
       setError("Harga paket harus lebih dari 0.");
       return;
     }
-    const subsidyNum = Number(subsidyPrice) || 0;
-    if (subsidyEnabled) {
-      if (subsidyNum <= 0) {
-        setError("Isi harga subsidi bila subsidi diaktifkan.");
-        return;
-      }
-      if (subsidyNum > priceNum) {
-        setError("Harga subsidi tidak boleh melebihi harga normal.");
-        return;
-      }
-    }
-
     onSave({
       id: initial?.id ?? newPackageId(),
       photographerId,
       name: name.trim(),
       description: description.trim(),
-      price: priceNum,
-      subsidyPrice: subsidyEnabled ? subsidyNum : null,
+      duration: duration.trim(),
+      basePrice: priceNum,
       subsidyEnabled,
       kipkOnly,
       features: features.map((f) => f.trim()).filter(Boolean),
@@ -163,31 +148,19 @@ export function PackageFormModal({
           />
         </Field>
 
+        <Field label="Durasi" htmlFor="pkg-duration" hint="Misalnya 2 jam atau 1 sesi.">
+          <Input id="pkg-duration" value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="2 jam" />
+        </Field>
+
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Harga paket (Rp)" required htmlFor="pkg-price">
+          <Field label="Harga dasar (Rp)" required htmlFor="pkg-price" hint="Tarif asli sebelum kontribusi subsidi.">
             <Input
               id="pkg-price"
               type="number"
               min={0}
               inputMode="numeric"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              placeholder="0"
-            />
-          </Field>
-          <Field
-            label="Harga subsidi (Rp)"
-            htmlFor="pkg-subsidy"
-            hint={subsidyEnabled ? "Harga khusus penerima SKTM/KIP-K." : undefined}
-          >
-            <Input
-              id="pkg-subsidy"
-              type="number"
-              min={0}
-              inputMode="numeric"
-              value={subsidyPrice}
-              disabled={!subsidyEnabled}
-              onChange={(e) => setSubsidyPrice(e.target.value)}
+              value={basePrice}
+              onChange={(e) => setBasePrice(e.target.value)}
               placeholder="0"
             />
           </Field>
@@ -209,8 +182,8 @@ export function PackageFormModal({
             kipkOnly
               ? "Tidak bisa aktif bersamaan dengan paket khusus KIP-K."
               : subsidyBlocked
-                ? "Paket di atas Rp 1.000.000 tidak bisa disubsidi."
-                : "Paket maksimal Rp 1.000.000 bisa ditawarkan dengan harga subsidi."
+                ? "Harga dasar di atas Rp 250.000 tidak memenuhi syarat program subsidi."
+                : "Paket dengan harga dasar maksimal Rp 250.000 bisa ikut program subsidi."
           }
         />
 

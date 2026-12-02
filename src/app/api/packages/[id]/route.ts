@@ -39,25 +39,18 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return Response.json({ error: KIPK_ONLY_CONFLICT }, { status: 400 })
   }
 
-  if (input.subsidyPrice != null && input.subsidyPrice >= input.price) {
-    return Response.json(
-      { error: "Harga subsidi harus lebih rendah dari harga normal." },
-      { status: 400 },
-    )
+  if (input.subsidyEnabled && input.basePrice > SUBSIDY_MAX_PACKAGE_PRICE) {
+    return Response.json({ error: "Subsidi hanya tersedia untuk paket dengan harga dasar maksimal Rp 250.000." }, { status: 400 })
   }
-
-  // Packages above the subsidy ceiling can never be subsidized.
-  const subsidyEnabled =
-    input.price > SUBSIDY_MAX_PACKAGE_PRICE ? false : input.subsidyEnabled
 
   const updated = await prisma.package.update({
     where: { id },
     data: {
       name: input.name,
       description: input.description,
-      price: input.price,
-      subsidyPrice: input.subsidyPrice ?? null,
-      subsidyEnabled,
+      duration: input.duration,
+      basePrice: input.basePrice,
+      subsidyEnabled: input.subsidyEnabled,
       kipkOnly: input.kipkOnly,
       features: JSON.stringify(input.features),
       isActive: input.isActive,

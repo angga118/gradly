@@ -5,7 +5,7 @@ import { PaketView } from "@/components/public/paket-view";
 export const metadata: Metadata = {
   title: "Paket foto wisuda",
   description:
-    "Bandingkan paket foto wisuda Gradly: harga transparan, fasilitas jelas, dan tanda subsidi untuk pemegang SKTM atau KIP-K. Paket di atas Rp 1 juta tidak ikut subsidi.",
+    "Bandingkan paket foto wisuda Gradly: harga transparan, fasilitas jelas, dan tanda subsidi untuk pemegang SKTM atau KIP-K. Subsidi tersedia untuk paket dengan harga dasar maksimal Rp 250.000.",
   alternates: { canonical: "/paket" },
 };
 

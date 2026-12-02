@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/auth-helpers"
 import { nextBookingId } from "@/lib/ids"
 import { prisma } from "@/lib/prisma"
-import { contributionFor } from "@/lib/rules"
+import { contributionFor, subsidyFor, SUBSIDY_MAX_PACKAGE_PRICE } from "@/lib/rules"
 import { serializeBooking } from "@/lib/serializers"
 import { bookingSchema } from "@/lib/validators"
 
@@ -93,12 +93,12 @@ export async function POST(req: Request) {
     !pkg.kipkOnly &&
     subsidyValid &&
     pkg.subsidyEnabled &&
-    pkg.subsidyPrice !== null &&
-    pkg.subsidyPrice < pkg.price
+    pkg.basePrice <= SUBSIDY_MAX_PACKAGE_PRICE
 
-  const price = subsidized ? (pkg.subsidyPrice as number) : pkg.price
+  const nominalSubsidy = subsidized ? subsidyFor(pkg.basePrice) : 0
+  const price = pkg.basePrice
   const contribution = subsidized ? 0 : contributionFor(price)
-  const total = price + contribution
+  const total = subsidized ? price - nominalSubsidy : price + contribution
 
   const SCHEDULE_CONFLICT = "SCHEDULE_CONFLICT"
   let created

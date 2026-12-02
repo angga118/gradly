@@ -70,8 +70,8 @@ model Package {
   photographer   User    @relation(fields: [photographerId], references: [id])
   name           String
   description    String  @default("")
-  price          Int
-  subsidyPrice   Int?
+  duration       String  @default("")
+  basePrice      Int      @map("price")
   subsidyEnabled Boolean @default(false)
   // Restricted to verified KIP-K recipients (e.g. Paket Harapan).
   kipkOnly       Boolean @default(false)

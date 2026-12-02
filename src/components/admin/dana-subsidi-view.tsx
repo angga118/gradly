@@ -13,9 +13,9 @@ export default function AdminDanaSubsidi() {
   const fund = stats.subsidyFund;
 
   const { rows, totalIn, totalOut } = useMemo(() => {
-    // honey: payouts are photographer income, not fund movement — exclude them entirely.
+    // Photographer payouts are not fund movement.
     const ascending = ledger
-      .filter((e) => e.type !== "payout")
+      .filter((e) => ["contribution", "topup", "distribution", "subsidy"].includes(e.type))
       .sort((a, b) =>
       a.createdAt.localeCompare(b.createdAt),
     );
@@ -32,7 +32,7 @@ export default function AdminDanaSubsidi() {
         .filter((e) => e.type === "contribution" || e.type === "topup")
         .reduce((sum, e) => sum + e.amount, 0),
       totalOut: ascending
-        .filter((e) => e.type === "distribution")
+        .filter((e) => e.type === "distribution" || e.type === "subsidy")
         .reduce((sum, e) => sum + e.amount, 0),
     };
   }, [ledger]);

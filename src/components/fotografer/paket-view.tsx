@@ -11,6 +11,7 @@ import { Icon } from "@/components/ui/icons";
 import { PackageFormModal } from "@/components/fotografer/package-form-modal";
 import { ConfirmModal } from "@/components/fotografer/confirm-modal";
 import type { Package } from "@/lib/types";
+import { subsidyFor } from "@/lib/rules";
 
 export default function PaketFotografer() {
   const { session, packages, savePackage, deletePackage } = useGradly();
@@ -48,9 +49,7 @@ export default function PaketFotografer() {
       <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-butter-deep/50 bg-butter/50 p-4 text-sm text-ink/80">
         <Icon name="info" size={18} className="mt-0.5 shrink-0 text-ink/70" />
         <p>
-          Paket dengan harga di atas <strong>Rp 1.000.000</strong> tidak bisa
-          mengaktifkan harga subsidi. Turunkan harga bila ingin menawarkan tarif
-          khusus penerima SKTM/KIP-K.
+          Hanya paket dengan harga dasar maksimal <strong>Rp 250.000</strong> yang bisa ikut program subsidi.
         </p>
       </div>
 
@@ -76,21 +75,22 @@ export default function PaketFotografer() {
                 {!p.isActive ? <Chip tone="outline">Nonaktif</Chip> : null}
               </div>
               <p className="mt-2 text-sm text-ink/60">{p.description}</p>
+              {p.duration ? <p className="mt-1 text-xs text-ink/50">Durasi {p.duration}</p> : null}
 
               <div className="mt-4">
                 <p className="font-serif text-2xl leading-none">
-                  {rupiah(p.price)}
+                  {rupiah(p.basePrice)}
                 </p>
-                {p.subsidyEnabled && p.subsidyPrice ? (
+                {p.subsidyEnabled ? (
                   <p className="mt-2 text-sm text-ink/60">
                     Subsidi{" "}
                     <span className="font-medium text-ink">
-                      {rupiah(p.subsidyPrice)}
+                      {rupiah(p.basePrice - subsidyFor(p.basePrice))}
                     </span>
                   </p>
                 ) : (
                   <p className="mt-2 text-sm text-ink/40">
-                    Tidak ada harga subsidi
+                    Tidak ikut program subsidi
                   </p>
                 )}
               </div>

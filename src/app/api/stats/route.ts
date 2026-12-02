@@ -14,7 +14,7 @@ export async function GET() {
   // is skipped by monthlyRevenue anyway, so output is unchanged.
   const windowStart = new Date(`${months[0]}-01T00:00:00.000Z`)
 
-  const [bookings, contributions, topups, distributions, monthlyContribution] = await Promise.all([
+  const [bookings, contributions, topups, distributions, subsidies, monthlyContribution] = await Promise.all([
     prisma.booking.findMany({
       select: { total: true, subsidized: true, createdAt: true },
       where: { createdAt: { gte: windowStart } },
@@ -22,13 +22,14 @@ export async function GET() {
     prisma.ledgerEntry.aggregate({ _sum: { amount: true }, where: { type: "contribution" } }),
     prisma.ledgerEntry.aggregate({ _sum: { amount: true }, where: { type: "topup" } }),
     prisma.ledgerEntry.aggregate({ _sum: { amount: true }, where: { type: "distribution" } }),
+    prisma.ledgerEntry.aggregate({ _sum: { amount: true }, where: { type: "subsidy" } }),
     prisma.ledgerEntry.aggregate({
       _sum: { amount: true },
       where: { type: "contribution", createdAt: { gte: startOfMonth } },
     }),
   ])
 
-  const distributed = distributions._sum.amount ?? 0
+  const distributed = (distributions._sum.amount ?? 0) + (subsidies._sum.amount ?? 0)
   const collected = contributions._sum.amount ?? 0
   const toppedUp = topups._sum.amount ?? 0
 

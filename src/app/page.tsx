@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: "Gradly — Foto wisuda hangat, harga bersahabat",
   },
   description:
-    "Gradly memesan jasa foto wisuda dengan program subsidi untuk pemegang SKTM dan penerima KIP-K. Harga hingga 60% lebih murah, verifikasi maksimal 1×24 jam kerja.",
+    "Gradly memesan jasa foto wisuda dengan program subsidi untuk pemegang SKTM dan penerima KIP-K. Subsidi hingga Rp 80.000 untuk paket yang memenuhi syarat.",
   alternates: { canonical: "/" },
 };
 

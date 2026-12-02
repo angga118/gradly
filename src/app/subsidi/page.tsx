@@ -5,7 +5,7 @@ import { SubsidiView } from "@/components/public/subsidi-view";
 export const metadata: Metadata = {
   title: "Program subsidi SKTM & KIP-K",
   description:
-    "Program subsidi Gradly untuk pemegang SKTM dan penerima KIP-K: harga hingga 60% lebih ringan, dibiayai kontribusi 5% dari klien reguler, verifikasi maksimal 1×24 jam kerja.",
+    "Program subsidi Gradly untuk pemegang SKTM dan penerima KIP-K: potongan 40% dari harga dasar hingga Rp 80.000, didukung kontribusi 5% klien reguler.",
   alternates: { canonical: "/subsidi" },
 };
 

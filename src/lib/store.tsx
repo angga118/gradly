@@ -409,9 +409,10 @@ export function GradlyProvider({ children }: { children: ReactNode }) {
       const body = {
         name: pkg.name,
         description: pkg.description,
-        price: pkg.price,
-        subsidyPrice: pkg.subsidyPrice ?? undefined,
+        duration: pkg.duration,
+        basePrice: pkg.basePrice,
         subsidyEnabled: pkg.subsidyEnabled,
+        kipkOnly: pkg.kipkOnly,
         features: pkg.features,
         isActive: pkg.isActive,
         popular: pkg.popular,

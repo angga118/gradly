@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { StatusChip } from "@/components/ui/status-chip";
 import { formatDate, formatDateTime, rupiah } from "@/lib/format";
+import { subsidyFor } from "@/lib/rules";
 import type { Booking } from "@/lib/types";
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -115,10 +116,11 @@ export function BookingDetailModal({
             </Row>
             <Row label="Lokasi">{booking.location || "—"}</Row>
             <Row label="Catatan">{booking.note || "—"}</Row>
-            <Row label="Harga paket">{rupiah(booking.price)}</Row>
+            <Row label="Harga dasar">{rupiah(booking.price)}</Row>
+            {booking.subsidized ? <Row label="Subsidi program">−{rupiah(subsidyFor(booking.price))}</Row> : null}
             {booking.contribution > 0 ? (
-              <Row label="Kontribusi subsidi">
-                {rupiah(booking.contribution)}
+              <Row label="Kontribusi subsidi (5%)">
+                +{rupiah(booking.contribution)}
               </Row>
             ) : null}
             <Row label="Total dibayar">{rupiah(booking.total)}</Row>

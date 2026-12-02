@@ -29,7 +29,7 @@ export function BookingStepPayment() {
 
   const subsidyEligible = canUseSubsidy(pkg, session?.subsidyValidUntil);
   const useSubsidy = Boolean(draft.useSubsidy && subsidyEligible);
-  const { price, contribution, total, subsidyApplies } = computePricing(pkg, useSubsidy);
+  const { price, total, subsidyApplies, nominalSubsidy } = computePricing(pkg, useSubsidy);
   const bankReady = Boolean(
     siteConfig.paymentBankName &&
       siteConfig.paymentBankAccount &&
@@ -241,9 +241,9 @@ export function BookingStepPayment() {
             <div className="mt-5 border-t border-ink/10 pt-5">
               <PriceBreakdown
                 price={price}
-                contribution={contribution}
                 total={total}
                 subsidyApplies={subsidyApplies}
+                nominalSubsidy={nominalSubsidy}
               />
             </div>
           </Card>

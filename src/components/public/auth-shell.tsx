@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/logo";
 const BENEFITS = [
   "Pesan sesi foto wisuda dalam beberapa menit",
   "Harga transparan, tanpa biaya tersembunyi",
-  "Program subsidi SKTM & KIP-K hingga 60%",
+  "Program subsidi SKTM & KIP-K hingga Rp 80.000",
   "Bukti transfer dan status booking terlacak",
 ];
 

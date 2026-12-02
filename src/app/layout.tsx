@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · Gradly",
   },
   description:
-    "Gradly memesan jasa foto wisuda dengan program subsidi untuk pemegang SKTM dan penerima KIP-K. Harga hingga 60% lebih murah.",
+    "Gradly memesan jasa foto wisuda dengan program subsidi untuk pemegang SKTM dan penerima KIP-K. Subsidi hingga Rp 80.000 untuk paket yang memenuhi syarat.",
   keywords: [
     "foto wisuda",
     "jasa fotografi wisuda",

@@ -51,15 +51,13 @@ export const subsidySchema = z.object({
 export const packageSchema = z.object({
   name: z.string().min(1),
   description: z.string(),
-  price: z.number().positive(),
-  subsidyPrice: z.number().positive().optional(),
+  duration: z.string().trim(),
+  basePrice: z.number().int().positive(),
   subsidyEnabled: z.boolean(),
   kipkOnly: z.boolean().optional().default(false),
   features: z.array(z.string()),
   isActive: z.boolean(),
   popular: z.boolean().optional(),
-}).refine((d) => d.subsidyPrice == null || d.subsidyPrice < d.price, {
-  message: "Harga subsidi harus lebih rendah dari harga normal.",
 })
 
 /** Paket khusus KIP-K tidak boleh memakai harga subsidi. */
@@ -68,10 +66,9 @@ export const KIPK_ONLY_CONFLICT = "Paket khusus KIP-K tidak boleh memakai harga 
 /** True when a kipkOnly package carries a subsidy price or subsidy flag. */
 export function violatesKipkOnlyRule(p: {
   kipkOnly: boolean
-  subsidyPrice?: number | null
   subsidyEnabled: boolean
 }): boolean {
-  return p.kipkOnly && (p.subsidyPrice != null || p.subsidyEnabled)
+  return p.kipkOnly && p.subsidyEnabled
 }
 
 export const portfolioSchema = z.object({

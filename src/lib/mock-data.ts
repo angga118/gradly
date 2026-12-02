@@ -117,8 +117,7 @@ export const seedPackages: Package[] = [
     name: "Basic Moment",
     description:
       "Sesi singkat 1 jam di satu lokasi, cocok untuk foto kenangan kelulusan.",
-    price: 299000,
-    subsidyPrice: null,
+    basePrice: 199000,
     subsidyEnabled: true,
     kipkOnly: false,
     features: [
@@ -135,8 +134,7 @@ export const seedPackages: Package[] = [
     name: "Harapan",
     description:
       "Paket khusus penerima KIP-K. Sesi 1 jam dengan pendampingan ramah.",
-    price: 89000,
-    subsidyPrice: null,
+    basePrice: 89000,
     subsidyEnabled: false,
     kipkOnly: true,
     features: [
@@ -153,9 +151,8 @@ export const seedPackages: Package[] = [
     name: "Golden Graduate",
     description:
       "Paket favorit: 2 jam, 2 lokasi, dan sesi keluarga untuk momen kelulusan.",
-    price: 599000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 599000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 2 jam, 2 lokasi",
@@ -172,9 +169,8 @@ export const seedPackages: Package[] = [
     name: "Prestige Memories",
     description:
       "Sesi 3 jam dengan asisten dan arahan gaya, hasil siap untuk portofolio.",
-    price: 999000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 999000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 3 jam, 3 lokasi",
@@ -190,8 +186,7 @@ export const seedPackages: Package[] = [
     name: "Bebas Berekspresi",
     description:
       "Sesi kreatif tanpa batas lokasi untuk konsep wisuda yang berani. Paket ini tidak mensubsidi.",
-    price: 1200000,
-    subsidyPrice: null,
+    basePrice: 1200000,
     subsidyEnabled: false,
     kipkOnly: false,
     features: [
@@ -208,9 +203,8 @@ export const seedPackages: Package[] = [
     name: "Cerita Kelulusan",
     description:
       "Sesi dokumenter 1,5 jam yang menangkap momen spontan bersama teman dan keluarga.",
-    price: 399000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 399000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 1,5 jam, 1 lokasi",
@@ -226,9 +220,8 @@ export const seedPackages: Package[] = [
     name: "Arga Signature",
     description:
       "Paket andalan: 2,5 jam, dua lokasi, dan sesi keluarga dengan arahan santai.",
-    price: 749000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 749000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 2,5 jam, 2 lokasi",
@@ -245,9 +238,8 @@ export const seedPackages: Package[] = [
     name: "Studio Wisuda",
     description:
       "Sesi studio 1 jam dengan latar bersih dan pencahayaan lembut, cocok untuk foto formal.",
-    price: 349000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 349000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 1 jam di studio",
@@ -263,9 +255,8 @@ export const seedPackages: Package[] = [
     name: "Sekar Premium",
     description:
       "Sesi 2 jam studio dan indoor dengan ganti latar serta arahan pose menyeluruh.",
-    price: 899000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 899000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 2 jam, studio + indoor",
@@ -282,9 +273,8 @@ export const seedPackages: Package[] = [
     name: "Jalan Kreatif",
     description:
       "Sesi 2 jam dengan konsep berani di lokasi urban pilihan fotografer.",
-    price: 549000,
-    subsidyPrice: null,
-    subsidyEnabled: true,
+    basePrice: 549000,
+    subsidyEnabled: false,
     kipkOnly: false,
     features: [
       "Sesi 2 jam, 2 lokasi urban",
@@ -300,8 +290,7 @@ export const seedPackages: Package[] = [
     name: "Rendra Eksplorasi",
     description:
       "Sesi 4 jam eksplorasi lokasi bebas dengan hasil bergaya editorial. Paket ini tidak mensubsidi.",
-    price: 1150000,
-    subsidyPrice: null,
+    basePrice: 1150000,
     subsidyEnabled: false,
     kipkOnly: false,
     features: [
@@ -1056,7 +1045,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Paket mana saja yang bisa disubsidi?",
-    a: "Paket dengan harga di bawah Rp 1 juta dan penyaklaran subsidi aktif dari fotografer. Paket di atas Rp 1 juta tidak mensubsidi.",
+    a: "Paket dengan harga dasar maksimal Rp 250.000 dan program subsidi aktif bisa dipilih. Potongan sebesar 40% dari harga dasar, maksimal Rp 80.000.",
   },
   {
     q: "Kapan hasil foto dikirim?",
