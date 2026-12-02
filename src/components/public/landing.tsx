@@ -207,6 +207,7 @@ export function Landing() {
                   alt={heroShot?.title ?? "Karya fotografer Gradly"}
                   label={heroShot?.title ?? "Senja di Dago"}
                   meta={heroShot?.location ?? "Golden Graduate · Bandung"}
+                  priority
                   className="aspect-[4/5] rounded-[1.75rem] shadow-lift"
                 />
               </div>

@@ -23,6 +23,7 @@ export function PhotoTile({
   meta,
   fileKey,
   alt,
+  priority = false,
   className,
   children,
 }: {
@@ -31,6 +32,7 @@ export function PhotoTile({
   meta?: string;
   fileKey?: string;
   alt?: string;
+  priority?: boolean;
   className?: string;
   children?: ReactNode;
 }) {
@@ -58,7 +60,7 @@ export function PhotoTile({
         <Icon name="camera" size={30} />
       </span>
       {fileKey ? (
-        <FileImage fileKey={fileKey} alt={alt ?? label ?? "Foto portofolio"} />
+        <FileImage fileKey={fileKey} alt={alt ?? label ?? "Foto portofolio"} priority={priority} />
       ) : null}
       {label ? (
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/45 to-transparent p-4 pt-10">

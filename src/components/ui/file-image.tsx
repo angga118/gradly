@@ -17,10 +17,12 @@ export function FileImage({
   fileKey,
   alt,
   className = "absolute inset-0 h-full w-full object-cover",
+  priority = false,
 }: {
   fileKey: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 }) {
   const [error, setError] = useState<{ key: string; failed: boolean }>({
     key: fileKey,
@@ -35,7 +37,8 @@ export function FileImage({
     <img
       src={fileUrl(fileKey)}
       alt={alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       className={className}
       onLoad={() => setError({ key: fileKey, failed: false })}
       onError={() => setError({ key: fileKey, failed: true })}

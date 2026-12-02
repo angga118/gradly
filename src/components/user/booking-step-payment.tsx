@@ -194,6 +194,14 @@ export function BookingStepPayment() {
                   <div className="relative mx-auto mt-4 aspect-square w-full max-w-64 overflow-hidden rounded-xl border border-ink/10 bg-white p-2">
                     <FileImage fileKey={siteConfig.qrisImageKey} alt="QRIS pembayaran Gradly" className="h-full w-full object-contain" />
                   </div>
+                  <a
+                    href={`/api/files/${encodeURIComponent(siteConfig.qrisImageKey)}`}
+                    download={`qris-gradly.${siteConfig.qrisImageKey.split(".").pop()}`}
+                    className="mt-4 flex min-h-11 w-full items-center justify-center rounded-xl border border-ink/15 bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-paper"
+                  >
+                    Unduh gambar QRIS
+                  </a>
+                  <p className="mt-2 text-center text-xs text-ink/55">Simpan gambar, lalu pilih dari galeri di aplikasi bank atau dompet digital.</p>
                 </div>
               ) : null}
 
