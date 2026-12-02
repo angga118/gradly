@@ -29,6 +29,7 @@ export type SiteConfigMinAggregateOutputType = {
   paymentBankName: string | null
   paymentBankAccount: string | null
   paymentAccountHolder: string | null
+  qrisImageKey: string | null
 }
 
 export type SiteConfigMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type SiteConfigMaxAggregateOutputType = {
   paymentBankName: string | null
   paymentBankAccount: string | null
   paymentAccountHolder: string | null
+  qrisImageKey: string | null
 }
 
 export type SiteConfigCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type SiteConfigCountAggregateOutputType = {
   paymentBankName: number
   paymentBankAccount: number
   paymentAccountHolder: number
+  qrisImageKey: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type SiteConfigMinAggregateInputType = {
   paymentBankName?: true
   paymentBankAccount?: true
   paymentAccountHolder?: true
+  qrisImageKey?: true
 }
 
 export type SiteConfigMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type SiteConfigMaxAggregateInputType = {
   paymentBankName?: true
   paymentBankAccount?: true
   paymentAccountHolder?: true
+  qrisImageKey?: true
 }
 
 export type SiteConfigCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type SiteConfigCountAggregateInputType = {
   paymentBankName?: true
   paymentBankAccount?: true
   paymentAccountHolder?: true
+  qrisImageKey?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type SiteConfigGroupByOutputType = {
   paymentBankName: string
   paymentBankAccount: string
   paymentAccountHolder: string
+  qrisImageKey: string
   _count: SiteConfigCountAggregateOutputType | null
   _min: SiteConfigMinAggregateOutputType | null
   _max: SiteConfigMaxAggregateOutputType | null
@@ -174,6 +181,7 @@ export type SiteConfigWhereInput = {
   paymentBankName?: Prisma.StringFilter<"SiteConfig"> | string
   paymentBankAccount?: Prisma.StringFilter<"SiteConfig"> | string
   paymentAccountHolder?: Prisma.StringFilter<"SiteConfig"> | string
+  qrisImageKey?: Prisma.StringFilter<"SiteConfig"> | string
 }
 
 export type SiteConfigOrderByWithRelationInput = {
@@ -181,6 +189,7 @@ export type SiteConfigOrderByWithRelationInput = {
   paymentBankName?: Prisma.SortOrder
   paymentBankAccount?: Prisma.SortOrder
   paymentAccountHolder?: Prisma.SortOrder
+  qrisImageKey?: Prisma.SortOrder
 }
 
 export type SiteConfigWhereUniqueInput = Prisma.AtLeast<{
@@ -191,6 +200,7 @@ export type SiteConfigWhereUniqueInput = Prisma.AtLeast<{
   paymentBankName?: Prisma.StringFilter<"SiteConfig"> | string
   paymentBankAccount?: Prisma.StringFilter<"SiteConfig"> | string
   paymentAccountHolder?: Prisma.StringFilter<"SiteConfig"> | string
+  qrisImageKey?: Prisma.StringFilter<"SiteConfig"> | string
 }, "id">
 
 export type SiteConfigOrderByWithAggregationInput = {
@@ -198,6 +208,7 @@ export type SiteConfigOrderByWithAggregationInput = {
   paymentBankName?: Prisma.SortOrder
   paymentBankAccount?: Prisma.SortOrder
   paymentAccountHolder?: Prisma.SortOrder
+  qrisImageKey?: Prisma.SortOrder
   _count?: Prisma.SiteConfigCountOrderByAggregateInput
   _max?: Prisma.SiteConfigMaxOrderByAggregateInput
   _min?: Prisma.SiteConfigMinOrderByAggregateInput
@@ -211,6 +222,7 @@ export type SiteConfigScalarWhereWithAggregatesInput = {
   paymentBankName?: Prisma.StringWithAggregatesFilter<"SiteConfig"> | string
   paymentBankAccount?: Prisma.StringWithAggregatesFilter<"SiteConfig"> | string
   paymentAccountHolder?: Prisma.StringWithAggregatesFilter<"SiteConfig"> | string
+  qrisImageKey?: Prisma.StringWithAggregatesFilter<"SiteConfig"> | string
 }
 
 export type SiteConfigCreateInput = {
@@ -218,6 +230,7 @@ export type SiteConfigCreateInput = {
   paymentBankName?: string
   paymentBankAccount?: string
   paymentAccountHolder?: string
+  qrisImageKey?: string
 }
 
 export type SiteConfigUncheckedCreateInput = {
@@ -225,6 +238,7 @@ export type SiteConfigUncheckedCreateInput = {
   paymentBankName?: string
   paymentBankAccount?: string
   paymentAccountHolder?: string
+  qrisImageKey?: string
 }
 
 export type SiteConfigUpdateInput = {
@@ -232,6 +246,7 @@ export type SiteConfigUpdateInput = {
   paymentBankName?: Prisma.StringFieldUpdateOperationsInput | string
   paymentBankAccount?: Prisma.StringFieldUpdateOperationsInput | string
   paymentAccountHolder?: Prisma.StringFieldUpdateOperationsInput | string
+  qrisImageKey?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SiteConfigUncheckedUpdateInput = {
@@ -239,6 +254,7 @@ export type SiteConfigUncheckedUpdateInput = {
   paymentBankName?: Prisma.StringFieldUpdateOperationsInput | string
   paymentBankAccount?: Prisma.StringFieldUpdateOperationsInput | string
   paymentAccountHolder?: Prisma.StringFieldUpdateOperationsInput | string
+  qrisImageKey?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SiteConfigCreateManyInput = {
@@ -246,6 +262,7 @@ export type SiteConfigCreateManyInput = {
   paymentBankName?: string
   paymentBankAccount?: string
   paymentAccountHolder?: string
+  qrisImageKey?: string
 }
 
 export type SiteConfigUpdateManyMutationInput = {
@@ -253,6 +270,7 @@ export type SiteConfigUpdateManyMutationInput = {
   paymentBankName?: Prisma.StringFieldUpdateOperationsInput | string
   paymentBankAccount?: Prisma.StringFieldUpdateOperationsInput | string
   paymentAccountHolder?: Prisma.StringFieldUpdateOperationsInput | string
+  qrisImageKey?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SiteConfigUncheckedUpdateManyInput = {
@@ -260,6 +278,7 @@ export type SiteConfigUncheckedUpdateManyInput = {
   paymentBankName?: Prisma.StringFieldUpdateOperationsInput | string
   paymentBankAccount?: Prisma.StringFieldUpdateOperationsInput | string
   paymentAccountHolder?: Prisma.StringFieldUpdateOperationsInput | string
+  qrisImageKey?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type SiteConfigCountOrderByAggregateInput = {
@@ -267,6 +286,7 @@ export type SiteConfigCountOrderByAggregateInput = {
   paymentBankName?: Prisma.SortOrder
   paymentBankAccount?: Prisma.SortOrder
   paymentAccountHolder?: Prisma.SortOrder
+  qrisImageKey?: Prisma.SortOrder
 }
 
 export type SiteConfigMaxOrderByAggregateInput = {
@@ -274,6 +294,7 @@ export type SiteConfigMaxOrderByAggregateInput = {
   paymentBankName?: Prisma.SortOrder
   paymentBankAccount?: Prisma.SortOrder
   paymentAccountHolder?: Prisma.SortOrder
+  qrisImageKey?: Prisma.SortOrder
 }
 
 export type SiteConfigMinOrderByAggregateInput = {
@@ -281,6 +302,7 @@ export type SiteConfigMinOrderByAggregateInput = {
   paymentBankName?: Prisma.SortOrder
   paymentBankAccount?: Prisma.SortOrder
   paymentAccountHolder?: Prisma.SortOrder
+  qrisImageKey?: Prisma.SortOrder
 }
 
 
@@ -290,6 +312,7 @@ export type SiteConfigSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   paymentBankName?: boolean
   paymentBankAccount?: boolean
   paymentAccountHolder?: boolean
+  qrisImageKey?: boolean
 }, ExtArgs["result"]["siteConfig"]>
 
 export type SiteConfigSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -297,6 +320,7 @@ export type SiteConfigSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   paymentBankName?: boolean
   paymentBankAccount?: boolean
   paymentAccountHolder?: boolean
+  qrisImageKey?: boolean
 }, ExtArgs["result"]["siteConfig"]>
 
 export type SiteConfigSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -304,6 +328,7 @@ export type SiteConfigSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   paymentBankName?: boolean
   paymentBankAccount?: boolean
   paymentAccountHolder?: boolean
+  qrisImageKey?: boolean
 }, ExtArgs["result"]["siteConfig"]>
 
 export type SiteConfigSelectScalar = {
@@ -311,9 +336,10 @@ export type SiteConfigSelectScalar = {
   paymentBankName?: boolean
   paymentBankAccount?: boolean
   paymentAccountHolder?: boolean
+  qrisImageKey?: boolean
 }
 
-export type SiteConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentBankName" | "paymentBankAccount" | "paymentAccountHolder", ExtArgs["result"]["siteConfig"]>
+export type SiteConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "paymentBankName" | "paymentBankAccount" | "paymentAccountHolder" | "qrisImageKey", ExtArgs["result"]["siteConfig"]>
 
 export type $SiteConfigPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SiteConfig"
@@ -323,6 +349,7 @@ export type $SiteConfigPayload<ExtArgs extends runtime.Types.Extensions.Internal
     paymentBankName: string
     paymentBankAccount: string
     paymentAccountHolder: string
+    qrisImageKey: string
   }, ExtArgs["result"]["siteConfig"]>
   composites: {}
 }
@@ -750,6 +777,7 @@ export interface SiteConfigFieldRefs {
   readonly paymentBankName: Prisma.FieldRef<"SiteConfig", 'String'>
   readonly paymentBankAccount: Prisma.FieldRef<"SiteConfig", 'String'>
   readonly paymentAccountHolder: Prisma.FieldRef<"SiteConfig", 'String'>
+  readonly qrisImageKey: Prisma.FieldRef<"SiteConfig", 'String'>
 }
     
 

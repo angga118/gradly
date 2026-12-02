@@ -4,5 +4,5 @@ import type { Role } from "@/lib/types";
 export function roleHome(role: Role): string {
   if (role === "admin") return "/admin";
   if (role === "fotografer") return "/fotografer";
-  return "/riwayat";
+  return "/";
 }

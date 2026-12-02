@@ -33,7 +33,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   const file = form.get("file")
   if (!(file instanceof File)) {
-    return Response.json({ error: "Berkas bukti transfer wajib diunggah." }, { status: 400 })
+    return Response.json({ error: "Berkas bukti pembayaran wajib diunggah." }, { status: 400 })
   }
 
   let upload

@@ -265,7 +265,8 @@ export const SiteConfigScalarFieldEnum = {
   id: 'id',
   paymentBankName: 'paymentBankName',
   paymentBankAccount: 'paymentBankAccount',
-  paymentAccountHolder: 'paymentAccountHolder'
+  paymentAccountHolder: 'paymentAccountHolder',
+  qrisImageKey: 'qrisImageKey'
 } as const
 
 export type SiteConfigScalarFieldEnum = (typeof SiteConfigScalarFieldEnum)[keyof typeof SiteConfigScalarFieldEnum]

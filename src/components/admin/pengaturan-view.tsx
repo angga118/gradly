@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FileDrop, type PickedFile } from "@/components/ui/file-drop";
+import { FileImage } from "@/components/ui/file-image";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/field";
@@ -10,9 +12,10 @@ type Settings = {
   paymentBankName: string;
   paymentBankAccount: string;
   paymentAccountHolder: string;
+  qrisImageKey: string;
 };
 
-const empty: Settings = { paymentBankName: "", paymentBankAccount: "", paymentAccountHolder: "" };
+const empty: Settings = { paymentBankName: "", paymentBankAccount: "", paymentAccountHolder: "", qrisImageKey: "" };
 
 export default function PengaturanAdmin() {
   const [settings, setSettings] = useState(empty);
@@ -20,6 +23,7 @@ export default function PengaturanAdmin() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [qrisFile, setQrisFile] = useState<PickedFile | null>(null);
 
   useEffect(() => {
     fetch("/api/site-config", { cache: "no-store" })
@@ -54,9 +58,30 @@ export default function PengaturanAdmin() {
     }
   }
 
+  async function uploadQris() {
+    if (!qrisFile) return;
+    setSaving(true);
+    setError(null);
+    setSaved(false);
+    try {
+      const form = new FormData();
+      form.set("file", qrisFile.file);
+      const res = await fetch("/api/site-config/qris", { method: "POST", body: form });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Gagal mengunggah QRIS.");
+      setSettings(data.settings);
+      setQrisFile(null);
+      setSaved(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah QRIS.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <Card className="max-w-2xl p-5 sm:p-6">
-      <CardHeader title="Rekening pembayaran Gradly" subtitle="Rekening ini ditampilkan kepada klien saat checkout." />
+      <CardHeader title="Pembayaran Gradly" subtitle="Rekening dan QRIS ini ditampilkan kepada klien saat checkout." />
       <form onSubmit={save} className="mt-6 space-y-4">
         {error ? <p role="alert" className="rounded-xl bg-danger-soft/60 px-4 py-3 text-sm text-danger">{error}</p> : null}
         {saved ? <p role="status" className="rounded-xl bg-sage/50 px-4 py-3 text-sm">Pengaturan berhasil disimpan.</p> : null}
@@ -69,6 +94,24 @@ export default function PengaturanAdmin() {
         <Field label="Nama pemilik rekening" required htmlFor="payment-holder">
           <Input id="payment-holder" required maxLength={100} value={settings.paymentAccountHolder} disabled={loading} onChange={(e) => setSettings({ ...settings, paymentAccountHolder: e.target.value })} />
         </Field>
+        <div className="space-y-3 border-t border-ink/10 pt-5">
+          <div>
+            <p className="text-sm font-medium">QRIS</p>
+            <p className="mt-1 text-xs text-ink/55">Unggah gambar PNG atau JPG, maksimal 5 MB.</p>
+          </div>
+          {settings.qrisImageKey ? (
+            <div className="relative aspect-square w-48 overflow-hidden rounded-xl border border-ink/10 bg-white p-2">
+              <FileImage fileKey={settings.qrisImageKey} alt="QRIS pembayaran Gradly" className="h-full w-full object-contain" />
+            </div>
+          ) : <p className="text-xs text-ink/50">QRIS belum ditambahkan.</p>}
+          <FileDrop accept=".jpg,.jpeg,.png" maxMb={5} label="Pilih gambar QRIS" onPick={setQrisFile} />
+          {qrisFile ? (
+            <Button type="button" variant="secondary" disabled={saving} onClick={uploadQris}>
+              <Icon name="upload" size={16} />
+              {saving ? "Mengunggah…" : "Simpan gambar QRIS"}
+            </Button>
+          ) : null}
+        </div>
         <Button type="submit" disabled={loading || saving}>
           <Icon name="check" size={16} />
           {loading ? "Memuat…" : saving ? "Menyimpan…" : "Simpan pengaturan"}

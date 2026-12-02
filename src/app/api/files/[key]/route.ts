@@ -29,13 +29,13 @@ async function canAccessFile(key: string, userId: string, role: Role): Promise<b
   return Boolean(subsidy || payment || portfolio)
 }
 
-/** Portfolio showcase images are public; subsidy docs and payment proofs are not. */
-async function isPublicPortfolioFile(key: string): Promise<boolean> {
-  const item = await prisma.portfolioItem.findFirst({
-    where: { fileKey: key },
-    select: { id: true },
-  })
-  return item !== null
+/** Portfolio images and the active payment QRIS are public. */
+async function isPublicFile(key: string): Promise<boolean> {
+  const [portfolio, qris] = await Promise.all([
+    prisma.portfolioItem.findFirst({ where: { fileKey: key }, select: { id: true } }),
+    prisma.siteConfig.findFirst({ where: { qrisImageKey: key }, select: { id: true } }),
+  ])
+  return Boolean(portfolio || qris)
 }
 
 export async function GET(
@@ -44,7 +44,7 @@ export async function GET(
 ) {
   const { key } = await params
 
-  if (!(await isPublicPortfolioFile(key))) {
+  if (!(await isPublicFile(key))) {
     const guard = await requireUser()
     if ("response" in guard) return guard.response
 

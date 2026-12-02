@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { FileDrop, type PickedFile } from "@/components/ui/file-drop";
+import { FileImage } from "@/components/ui/file-image";
 import { EmptyState } from "@/components/ui/misc";
 import { Icon } from "@/components/ui/icons";
 import { PageIntro } from "./page-intro";
@@ -16,7 +17,7 @@ import { PriceBreakdown } from "./price-breakdown";
 import { Reveal } from "./reveal";
 import { canUseSubsidy, computePricing } from "./pricing";
 
-const emptyPaymentSettings = { paymentBankName: "", paymentBankAccount: "", paymentAccountHolder: "" };
+const emptyPaymentSettings = { paymentBankName: "", paymentBankAccount: "", paymentAccountHolder: "", qrisImageKey: "" };
 
 export function BookingStepPayment() {
   const router = useRouter();
@@ -47,6 +48,7 @@ export function BookingStepPayment() {
       siteConfig.paymentBankAccount &&
       siteConfig.paymentAccountHolder,
   );
+  const paymentReady = bankReady || Boolean(siteConfig.qrisImageKey);
 
   const ready = Boolean(
     pkg &&
@@ -91,7 +93,7 @@ export function BookingStepPayment() {
       <PageIntro
         eyebrow="Booking · Langkah 3 dari 3"
         title="Pembayaran"
-        description="Transfer sesuai nominal, lalu unggah bukti transfer untuk diverifikasi admin."
+        description="Bayar sesuai nominal melalui transfer bank atau QRIS, lalu unggah bukti pembayaran untuk diverifikasi admin."
         backHref="/booking/acara"
         backLabel="Kembali ke detail acara"
       />
@@ -134,7 +136,7 @@ export function BookingStepPayment() {
                     ? `Transfer Bank ${siteConfig.paymentBankName}`
                     : "Transfer bank"}
                 </p>
-                <p className="text-xs text-ink/60">Rekening penampung Gradly</p>
+        <p className="text-xs text-ink/60">Pilih transfer bank atau QRIS</p>
               </div>
             </div>
             <div className="p-6">
@@ -163,7 +165,7 @@ export function BookingStepPayment() {
                 </div>
                 <div className="rounded-2xl border border-ink/15 bg-butter/50 p-4">
                   <dt className="text-xs uppercase tracking-[0.14em] text-ink/50">
-                    Nominal transfer
+                    Nominal pembayaran
                   </dt>
                   <dd className="mt-1 font-serif text-xl">{rupiah(total)}</dd>
                 </div>
@@ -185,11 +187,23 @@ export function BookingStepPayment() {
                 ))}
               </ol>
 
+              {siteConfig.qrisImageKey ? (
+                <div className="mt-6 rounded-2xl border border-ink/10 bg-white/70 p-4">
+                  <p className="text-sm font-medium">Atau bayar dengan QRIS</p>
+                  <p className="mt-1 text-xs text-ink/55">Pindai kode, bayar sesuai nominal, lalu unggah bukti pembayaran.</p>
+                  <div className="relative mx-auto mt-4 aspect-square w-full max-w-64 overflow-hidden rounded-xl border border-ink/10 bg-white p-2">
+                    <FileImage fileKey={siteConfig.qrisImageKey} alt="QRIS pembayaran Gradly" className="h-full w-full object-contain" />
+                  </div>
+                </div>
+              ) : null}
+
               <p className="mt-5 flex items-start gap-2 rounded-2xl bg-sage/40 p-4 text-xs text-ink/70">
                 <Icon name="info" size={16} className="mt-0.5 shrink-0" />
                 {bankReady
                   ? "Transfer nominal tepat sampai digit terakhir agar verifikasi lebih cepat."
-                  : "Rekening penampung belum dikonfigurasi. Hubungi admin lewat halaman bantuan untuk mendapat rekening resmi sebelum transfer."}
+                  : paymentReady
+                    ? "QRIS pembayaran tersedia di atas. Bayar sesuai nominal agar verifikasi lebih cepat."
+                    : "Rekening dan QRIS pembayaran belum dikonfigurasi. Hubungi admin sebelum membayar."}
               </p>
             </div>
           </Card>
@@ -197,13 +211,13 @@ export function BookingStepPayment() {
           <Card className="p-6">
             <form onSubmit={onSubmit} noValidate className="space-y-4">
               <div>
-                <p className="font-medium">Unggah bukti transfer</p>
+                <p className="font-medium">Unggah bukti pembayaran</p>
                 <p className="mt-1 text-xs text-ink/60">
                   Format JPG, PNG, atau PDF maksimal 5 MB.
                 </p>
               </div>
               <FileDrop
-                label="Pilih atau seret bukti transfer"
+                label="Pilih atau seret bukti pembayaran"
                 onPick={(f) => {
                   setFile(f);
                   if (f) setError(null);

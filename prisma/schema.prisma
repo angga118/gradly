@@ -210,6 +210,7 @@ model SiteConfig {
   paymentBankName      String @default("")
   paymentBankAccount   String @default("")
   paymentAccountHolder String @default("")
+  qrisImageKey         String @default("")
 }
 
 model ChatMessage {

@@ -17,6 +17,7 @@ export class StorageError extends Error {
 const MB = 1024 * 1024
 const LIMITS = {
   doc: { max: 5 * MB, types: ["image/jpeg", "image/png", "application/pdf"] },
+  qris: { max: 5 * MB, types: ["image/jpeg", "image/png"] },
   portfolio: { max: 100 * MB, types: ["image/jpeg", "image/png"] },
 } as const
 
@@ -63,7 +64,7 @@ function isValidKey(key: string): boolean {
 
 export async function saveUpload(
   file: File,
-  opts: { kind: "doc" | "portfolio" },
+  opts: { kind: keyof typeof LIMITS },
 ): Promise<StoredFile> {
   const rules = LIMITS[opts.kind]
   const allowed: readonly string[] = rules.types

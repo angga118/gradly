@@ -1057,7 +1057,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Metode pembayaran apa yang tersedia?",
-    a: "Transfer bank manual lalu unggah bukti transfer. Nomor rekening ditampilkan di langkah pembayaran.",
+    a: "Bayar melalui transfer bank atau QRIS, lalu unggah bukti pembayaran. Detail pembayaran ditampilkan saat checkout.",
   },
   {
     q: "Apakah data pribadi saya aman?",

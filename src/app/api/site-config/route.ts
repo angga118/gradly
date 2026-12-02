@@ -1,12 +1,7 @@
 import { requireRole } from "@/lib/auth-helpers"
 import { prisma } from "@/lib/prisma"
+import { defaultPaymentSettings } from "@/lib/site-config"
 import { z } from "zod"
-
-const defaults = {
-  paymentBankName: process.env.NEXT_PUBLIC_PAYMENT_BANK_NAME ?? "",
-  paymentBankAccount: process.env.NEXT_PUBLIC_PAYMENT_BANK_ACCOUNT ?? "",
-  paymentAccountHolder: process.env.NEXT_PUBLIC_PAYMENT_ACCOUNT_HOLDER ?? "",
-}
 
 const schema = z.object({
   paymentBankName: z.string().trim().min(1).max(100),
@@ -16,7 +11,7 @@ const schema = z.object({
 
 export async function GET() {
   const settings = await prisma.siteConfig.findUnique({ where: { id: "global" } })
-  return Response.json({ settings: settings ?? defaults })
+  return Response.json({ settings: settings ?? defaultPaymentSettings })
 }
 
 export async function PATCH(req: Request) {

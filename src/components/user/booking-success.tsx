@@ -34,7 +34,7 @@ export function BookingSuccess() {
     {
       icon: "clock" as const,
       title: "Menunggu konfirmasi admin",
-      body: "Admin memverifikasi bukti transfer dan mengonfirmasi jadwal maksimal 1×24 jam kerja.",
+      body: "Admin memverifikasi bukti pembayaran dan mengonfirmasi jadwal maksimal 1×24 jam kerja.",
     },
     {
       icon: "bell" as const,
