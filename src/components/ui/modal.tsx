@@ -85,45 +85,47 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-ink/40 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : "Dialog"}
       onClick={() => closeRef.current()}
     >
-      <div
-        ref={panelRef}
-        tabIndex={-1}
-        aria-describedby={description ? `${titleId}-desc` : undefined}
-        className={cn(
-          "w-full rounded-t-[var(--radius-card)] bg-paper p-6 shadow-lift outline-none sm:rounded-[var(--radius-card)]",
-          widths[size],
-        )}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 id={titleId} className="text-xl">
-              {title}
-            </h3>
-            {description ? (
-              <p id={`${titleId}-desc`} className="mt-1 text-sm text-ink/60">
-                {description}
-              </p>
-            ) : null}
+      <div className="flex min-h-full items-end justify-center sm:items-center sm:p-6">
+        <div
+          ref={panelRef}
+          tabIndex={-1}
+          aria-describedby={description ? `${titleId}-desc` : undefined}
+          className={cn(
+            "w-full rounded-t-[var(--radius-card)] bg-paper p-6 shadow-lift outline-none sm:rounded-[var(--radius-card)]",
+            widths[size],
+          )}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h3 id={titleId} className="text-xl">
+                {title}
+              </h3>
+              {description ? (
+                <p id={`${titleId}-desc`} className="mt-1 text-sm text-ink/60">
+                  {description}
+                </p>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              onClick={() => closeRef.current()}
+              aria-label="Tutup"
+              className="rounded-full p-1.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              <Icon name="x" size={18} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => closeRef.current()}
-            aria-label="Tutup"
-            className="rounded-full p-1.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ink"
-          >
-            <Icon name="x" size={18} />
-          </button>
+          {children ? <div className="mt-5">{children}</div> : null}
+          {footer ? <div className="mt-6 flex justify-end gap-3">{footer}</div> : null}
         </div>
-        {children ? <div className="mt-5">{children}</div> : null}
-        {footer ? <div className="mt-6 flex justify-end gap-3">{footer}</div> : null}
       </div>
     </div>
   );
