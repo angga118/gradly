@@ -132,7 +132,7 @@ interface GradlyContextValue {
   clearError: () => void;
   /** Pesan succes yang perlu ditampilkan sebentar (mis. "silakan masuk kembali"). */
   notice: string | null;
-  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string; code?: string }>;
+  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string; code?: string; role?: Role }>;
   register: (input: {
     name: string;
     email: string;
@@ -339,7 +339,7 @@ export function GradlyProvider({ children }: { children: ReactNode }) {
       if (!user) return { ok: false, error: "Gagal memuat sesi." };
       setNotice(null);
       await loadScoped(user);
-      return { ok: true };
+      return { ok: true, role: user.role };
     },
     [refetchMe, loadScoped],
   );
@@ -373,6 +373,7 @@ export function GradlyProvider({ children }: { children: ReactNode }) {
     clearSessionState();
     setNotice(null);
     setDraftState(emptyDraftState);
+    window.location.replace("/masuk");
   }, [clearSessionState]);
 
   const updateProfile = useCallback<GradlyContextValue["updateProfile"]>(async (patch) => {

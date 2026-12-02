@@ -22,7 +22,9 @@ export function MasukForm() {
 
   const searchParams = useSearchParams();
   const rawNext = searchParams.get("next");
-  const next = rawNext && rawNext.startsWith("/") ? rawNext : null;
+  const next = rawNext?.startsWith("/") && !rawNext.startsWith("//") && !rawNext.includes("\\")
+    ? rawNext
+    : null;
 
   const quote = testimonials[0]
     ? { text: testimonials[0].message, name: testimonials[0].clientName }
@@ -31,7 +33,7 @@ export function MasukForm() {
   // Sudah masuk (mis. buka /masuk lagi atau baru selesai login) → langsung ke
   // tujuan: `next` kalau ada, kalau tidak beranda sesuai peran. Tidak berhenti di form.
   useEffect(() => {
-    if (session) router.replace(next ?? roleHome(session.role));
+    if (session) router.replace(destinationForRole(next, session.role));
   }, [session, next, router]);
 
   async function onSubmit(e: React.FormEvent) {
@@ -46,7 +48,9 @@ export function MasukForm() {
     setSubmitting(false);
     if (!res.ok) {
       setError(res.error ?? "Gagal masuk. Coba lagi.");
+      return;
     }
+    window.location.replace(destinationForRole(next, res.role ?? "user"));
   }
 
   return (
@@ -130,4 +134,10 @@ export function MasukForm() {
       </div>
     </AuthShell>
   );
+}
+
+function destinationForRole(next: string | null, role: "user" | "fotografer" | "admin") {
+  if (next?.startsWith("/admin") && role !== "admin") return roleHome(role);
+  if (next?.startsWith("/fotografer") && role === "user") return roleHome(role);
+  return next ?? roleHome(role);
 }
