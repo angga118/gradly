@@ -246,7 +246,7 @@ export function FotograferDetail({ id }: { id: string }) {
             />
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {fotograferPackages.map((pkg, i) => (
               <Reveal key={pkg.id} delay={i * 70} className="h-full">
                 <PackageCard pkg={pkg} className="h-full" />

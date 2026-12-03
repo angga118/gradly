@@ -298,7 +298,7 @@ export function Landing() {
             </Button>
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {featured.map((pkg, i) => (
             <Reveal key={pkg.id} delay={i * 90} className="h-full">
               <PackageCard pkg={pkg} className="h-full" />

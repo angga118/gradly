@@ -102,6 +102,7 @@ export function BookingStepPrice() {
                   ? `Karya terbaru ${cover.title}${photographer ? ` oleh ${photographer.name}` : ""}`
                   : ""
               }
+              ratio="aspect-[5/2] sm:aspect-[16/9]"
             />
             <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
