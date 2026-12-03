@@ -144,7 +144,7 @@ export function BantuanView() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {GUIDES.map((g, i) => (
             <Reveal key={g.title} delay={i * 90}>
-              <Card className="flex h-full flex-col p-6">
+              <Card className="flex h-full flex-col p-5 sm:p-6">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sage/70 text-ink">
                   <Icon name={g.icon} size={20} />
                 </span>

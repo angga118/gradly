@@ -53,7 +53,7 @@ export function DashboardView() {
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-[var(--radius-card)] border border-ink/10 bg-ink text-paper shadow-soft">
-        <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper/55">
               Studio {session?.studio ?? "Gradly"}

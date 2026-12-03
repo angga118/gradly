@@ -166,7 +166,7 @@ export function FotograferDetail({ id }: { id: string }) {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {fotograferHighlights.map((h, i) => (
               <Reveal key={h.id} delay={i * 90}>
-                <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-6">
+                <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-5 sm:p-6">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky/70 text-ink">
                     <Icon name={h.icon} size={20} />
                   </span>
@@ -269,9 +269,9 @@ export function FotograferDetail({ id }: { id: string }) {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {fotograferTestimonials.map((t, i) => (
               <Reveal key={t.id} delay={i * 90}>
-                <Card className="relative flex h-full flex-col bg-paper/85 p-6">
+                <Card className="relative flex h-full flex-col bg-paper/85 p-5 sm:p-6">
                   <Icon name="quote" size={26} className="text-ink/20" />
-                  <div className="absolute right-6 top-6 h-14 w-14 overflow-hidden rounded-xl border border-paper/80 shadow-soft">
+                  <div className="absolute right-5 top-5 h-14 w-14 overflow-hidden rounded-xl border border-paper/80 shadow-soft sm:right-6 sm:top-6">
                     <FileImage
                       fileKey={coverForClient(items, t.clientName)}
                       alt={`Momen sesi ${t.clientName}`}

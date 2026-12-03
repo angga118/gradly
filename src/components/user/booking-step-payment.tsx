@@ -126,7 +126,7 @@ export function BookingStepPayment() {
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         <Reveal className="space-y-6">
           <Card className="overflow-hidden">
-            <div className="flex items-center gap-3 border-b border-ink/10 bg-sky/50 px-6 py-4">
+            <div className="flex items-center gap-3 border-b border-ink/10 bg-sky/50 px-5 py-4 sm:px-6">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper">
                 <Icon name="bank" size={20} />
               </span>
@@ -139,7 +139,7 @@ export function BookingStepPayment() {
         <p className="text-xs text-ink/60">Pilih transfer bank atau QRIS</p>
               </div>
             </div>
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               <dl className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-ink/10 bg-white/60 p-4">
                   <dt className="text-xs uppercase tracking-[0.14em] text-ink/50">Bank</dt>
@@ -216,7 +216,7 @@ export function BookingStepPayment() {
             </div>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <form onSubmit={onSubmit} noValidate className="space-y-4">
               <div>
                 <p className="font-medium">Unggah bukti pembayaran</p>
@@ -245,7 +245,7 @@ export function BookingStepPayment() {
         </Reveal>
 
         <Reveal delay={80} className="space-y-6 lg:sticky lg:top-24">
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <p className="text-sm font-semibold">Rincian pesanan</p>
             <ul className="mt-4 space-y-3 text-sm">
               <SummaryRow icon="tag" label="Paket" value={pkg.name} />

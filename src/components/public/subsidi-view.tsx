@@ -55,7 +55,7 @@ export function SubsidiView() {
     <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
       {/* ── Hero ───────────────────────────────────────────── */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] bg-butter/60 px-6 py-12 sm:px-10 sm:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-butter/60 px-5 py-10 sm:px-10 sm:py-16">
           <div
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-butter-deep/50 blur-3xl"
             aria-hidden="true"
@@ -98,7 +98,7 @@ export function SubsidiView() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {QUALIFY.map((q, i) => (
             <Reveal key={q.title} delay={i * 90}>
-              <Card className="flex h-full items-start gap-4 p-6">
+              <Card className="flex h-full items-start gap-4 p-5 sm:p-6">
                 <span
                   className={
                     q.tone === "sky"
@@ -130,7 +130,7 @@ export function SubsidiView() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {FLOW.map((f, i) => (
             <Reveal key={f.title} delay={i * 90}>
-              <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-6">
+              <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-5 sm:p-6">
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
                     <Icon name={f.icon} size={20} />
@@ -155,7 +155,7 @@ export function SubsidiView() {
         )}
       >
         <Reveal>
-          <Card className="h-full p-6 sm:p-8">
+          <Card className="h-full p-5 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">
@@ -204,7 +204,7 @@ export function SubsidiView() {
 
         {harapan ? (
           <Reveal delay={120}>
-            <Card className="flex h-full flex-col bg-ink p-6 text-paper sm:p-8">
+            <Card className="flex h-full flex-col bg-ink p-5 text-paper sm:p-8">
               <Chip tone="butter" className="self-start">
                 Paket unggulan
               </Chip>
@@ -241,7 +241,7 @@ export function SubsidiView() {
       {/* ── Verifikasi ─────────────────────────────────────── */}
       <section className="mt-16">
         <Reveal>
-          <div className="flex flex-col items-start gap-5 rounded-[var(--radius-card)] border border-ink/10 bg-sky/40 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="flex flex-col items-start gap-5 rounded-[var(--radius-card)] border border-ink/10 bg-sky/40 p-5 sm:flex-row sm:items-center sm:p-8">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
               <Icon name="shield" size={26} />
             </span>

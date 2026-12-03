@@ -73,7 +73,7 @@ export function Stat({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-card)] border border-ink/10 p-5",
+        "rounded-[var(--radius-card)] border border-ink/10 p-4 sm:p-5",
         tones[tone],
       )}
     >
@@ -81,7 +81,7 @@ export function Stat({
         <p className="text-sm text-ink/60">{label}</p>
         {icon ? <span className="text-ink/50">{icon}</span> : null}
       </div>
-      <p className="mt-2 font-serif text-2xl leading-none">{value}</p>
+      <p className="mt-1.5 font-serif text-xl leading-none sm:mt-2 sm:text-2xl">{value}</p>
       {hint ? <p className="mt-2 text-xs text-ink/55">{hint}</p> : null}
     </div>
   );
@@ -125,7 +125,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-ink/20 bg-white/40 px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-ink/20 bg-white/40 px-5 py-10 text-center sm:px-6 sm:py-14">
       <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-sage/50 text-ink">
         <Icon name={icon} size={22} />
       </span>

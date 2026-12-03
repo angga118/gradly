@@ -34,13 +34,13 @@ export function PackageCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col rounded-[var(--radius-card)] border bg-white/70 p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift",
+        "group relative flex flex-col rounded-[var(--radius-card)] border bg-white/70 p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lift sm:p-6",
         popular ? "border-ink/30 ring-1 ring-ink/15" : "border-ink/10 shadow-soft",
         className,
       )}
     >
       {popular ? (
-        <span className="absolute -top-3 left-6 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper shadow-soft">
+        <span className="absolute -top-3 left-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper shadow-soft sm:left-6">
           <Icon name="sparkles" size={13} />
           Paling dipilih
         </span>
@@ -52,7 +52,7 @@ export function PackageCard({
         tone="sky"
         label={cover?.title ?? pkg.name}
         meta={photographer?.studio ?? "Gradly"}
-        className="-m-6 mb-6 aspect-[16/9] rounded-t-[var(--radius-card)]"
+        className="-m-5 mb-5 aspect-[16/9] rounded-t-[var(--radius-card)] sm:-m-6 sm:mb-6"
       />
 
       <div className="flex flex-wrap items-center gap-2">

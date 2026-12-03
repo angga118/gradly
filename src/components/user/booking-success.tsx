@@ -105,7 +105,7 @@ export function BookingSuccess() {
       </Reveal>
 
       <Reveal delay={140} className="mt-8">
-        <Card className="p-6">
+        <Card className="p-5 sm:p-6">
           <h2 className="text-lg">Langkah selanjutnya</h2>
           <ul className="mt-4 space-y-4">
             {steps.map((step, i) => (

@@ -116,7 +116,7 @@ export function BookingStepEvent() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         <Reveal>
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <form onSubmit={onSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field

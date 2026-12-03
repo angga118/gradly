@@ -81,7 +81,7 @@ export function SubsidyForm() {
       <div className="mx-auto max-w-[720px] px-4 py-10 sm:px-6">
         {header}
         <Reveal className="mt-8">
-          <Card className="overflow-hidden bg-sky/40 p-6">
+          <Card className="overflow-hidden bg-sky/40 p-5 sm:p-6">
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
                 <Icon name="check" size={22} />
@@ -120,7 +120,7 @@ export function SubsidyForm() {
         <Reveal className="mt-8">
           <Card
             className={
-              active.status === "Terverifikasi" ? "bg-sky/40 p-6" : "bg-butter/40 p-6"
+              active.status === "Terverifikasi" ? "bg-sky/40 p-5 sm:p-6" : "bg-butter/40 p-5 sm:p-6"
             }
           >
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -172,7 +172,7 @@ export function SubsidyForm() {
       {header}
 
       <Reveal className="mt-8">
-        <Card className="p-6">
+        <Card className="p-5 sm:p-6">
           <form onSubmit={onSubmit} noValidate className="space-y-5">
             <Field
               label="Jenis dokumen"

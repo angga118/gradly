@@ -103,7 +103,7 @@ export function BookingStepPrice() {
                   : ""
               }
             />
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-2xl">{pkg.name}</h2>
                 {pkg.popular ? <Chip tone="butter">Favorit</Chip> : null}
@@ -152,7 +152,7 @@ export function BookingStepPrice() {
         </Reveal>
 
         <Reveal delay={80} className="lg:sticky lg:top-24">
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <p className="text-sm font-semibold">Ringkasan harga</p>
             <div className="mt-4">
               <PriceBreakdown

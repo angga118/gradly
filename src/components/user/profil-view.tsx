@@ -68,7 +68,7 @@ export function ProfilView() {
         <AccountNav className="md:sticky md:top-24" />
 
         <div className="space-y-6">
-          <Card className="flex flex-wrap items-center gap-4 p-6">
+          <Card className="flex flex-wrap items-center gap-4 p-5 sm:p-6">
             <Avatar name={session.name} size={56} />
             <div className="min-w-0">
               <p className="font-serif text-xl">{session.name}</p>
@@ -79,7 +79,7 @@ export function ProfilView() {
             </Chip>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <form onSubmit={onSave} className="space-y-5">
               <div>
                 <h2 className="text-lg">Data diri</h2>

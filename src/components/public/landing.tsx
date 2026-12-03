@@ -266,7 +266,7 @@ export function Landing() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <Reveal key={step.title} delay={i * 90}>
-              <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-6 transition-colors hover:border-ink/25">
+              <div className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-white/60 p-5 transition-colors hover:border-ink/25 sm:p-6">
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-paper">
                     <Icon name={step.icon} size={20} />
@@ -346,7 +346,7 @@ export function Landing() {
           </Reveal>
 
           <Reveal delay={120}>
-            <Card className="bg-paper/90 p-6 shadow-lift sm:p-8">
+            <Card className="bg-paper/90 p-5 shadow-lift sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">
@@ -435,9 +435,9 @@ export function Landing() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {shownTestimonials.map((t, i) => (
               <Reveal key={t.id} delay={i * 90}>
-                <Card className="relative flex h-full flex-col bg-paper/85 p-6">
+                <Card className="relative flex h-full flex-col bg-paper/85 p-5 sm:p-6">
                   <Icon name="quote" size={26} className="text-ink/20" />
-                  <div className="absolute right-6 top-6 h-14 w-14 overflow-hidden rounded-xl border border-paper/80 shadow-soft">
+                  <div className="absolute right-5 top-5 h-14 w-14 overflow-hidden rounded-xl border border-paper/80 shadow-soft sm:right-6 sm:top-6">
                     <FileImage
                       fileKey={coverForClient(shownPortfolio, t.clientName)}
                       alt={`Momen sesi ${t.clientName}`}
@@ -483,7 +483,7 @@ export function Landing() {
       {/* ── Final CTA ────────────────────────────────────────── */}
       <section className="mx-auto max-w-[1200px] px-4 pb-20 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center shadow-lift sm:px-12 sm:py-20">
+          <div className="relative overflow-hidden rounded-[2rem] bg-ink px-5 py-10 text-center shadow-lift sm:px-12 sm:py-20">
             <div
               className="pointer-events-none absolute inset-0 opacity-30"
               style={{

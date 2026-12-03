@@ -69,7 +69,7 @@ export function PasswordView() {
         <AccountNav className="md:sticky md:top-24" />
 
         <div className="space-y-6">
-          <Card className="p-6">
+          <Card className="p-5 sm:p-6">
             <form onSubmit={onSubmit} className="space-y-5">
               <Field label="Kata sandi saat ini" htmlFor="current" required>
                 <PasswordInput
