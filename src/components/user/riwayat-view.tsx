@@ -142,9 +142,9 @@ function BookingRow({
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-wrap items-center justify-between gap-3 sm:w-auto sm:justify-end">
             <span className="text-right">
-              <span className="block font-serif text-lg">{rupiah(booking.total)}</span>
+              <span className="block whitespace-nowrap font-serif text-lg">{rupiah(booking.total)}</span>
               <span className="text-xs text-ink/55">Total</span>
             </span>
             <StatusChip status={booking.status} />
@@ -243,7 +243,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-4">
       <span className="text-ink/60">{label}</span>
-      <span className="max-w-[60%] text-right font-medium">{value}</span>
+      <span className="max-w-[62%] break-words text-right font-medium">{value}</span>
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function PhotoTile({
         <FileImage fileKey={fileKey} alt={alt ?? label ?? "Foto portofolio"} priority={priority} />
       ) : null}
       {label ? (
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/45 to-transparent p-4 pt-10">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/45 to-transparent p-3 pt-8 sm:p-4 sm:pt-10">
           <p className="truncate font-serif text-base leading-tight text-paper">
             {label}
           </p>

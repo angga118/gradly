@@ -161,7 +161,7 @@ export function SubsidiView() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">
                   Dana subsidi saat ini
                 </p>
-                <p className="mt-2 font-serif text-4xl leading-none">
+                <p className="mt-2 font-serif text-3xl leading-none sm:text-4xl">
                   {rupiah(fund.available)}
                 </p>
                 <p className="mt-2 text-sm text-ink/60">
@@ -188,7 +188,7 @@ export function SubsidiView() {
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/10 pt-6">
               <div>
                 <p className="text-xs text-ink/50">Sudah tersalurkan</p>
-                <p className="mt-1 font-serif text-2xl">
+                <p className="mt-1 font-serif text-xl sm:text-2xl">
                   {rupiahShort(fund.distributed)}
                 </p>
                 <p className="mt-1 text-xs text-ink/55">ke penerima terverifikasi</p>
@@ -208,12 +208,12 @@ export function SubsidiView() {
               <Chip tone="butter" className="self-start">
                 Paket unggulan
               </Chip>
-              <h3 className="mt-4 font-serif text-3xl leading-tight text-paper">
+              <h3 className="mt-4 font-serif text-2xl leading-tight text-paper sm:text-3xl">
                 {harapan.name}
               </h3>
               <p className="mt-3 text-sm text-paper/70">{harapan.description}</p>
               <div className="mt-6 flex items-end gap-2">
-                <span className="font-serif text-4xl leading-none text-paper">
+                <span className="font-serif text-3xl leading-none text-paper sm:text-4xl">
                   {rupiah(harapan.basePrice)}
                 </span>
                 <span className="pb-1 text-xs text-paper/60">/ sesi</span>

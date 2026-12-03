@@ -39,7 +39,7 @@ export function Accordion({
               aria-expanded={isOpen}
               aria-controls={`${base}-panel-${i}`}
               onClick={() => setOpen(isOpen ? null : i)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-ink/[0.035]"
+              className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors hover:bg-ink/[0.035] sm:px-5"
             >
               <span className="font-medium text-ink">{item.q}</span>
               <Icon
@@ -62,7 +62,7 @@ export function Accordion({
               )}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-ink/70">
+                <p className="px-4 pb-4 text-sm leading-relaxed text-ink/70 sm:px-5 sm:pb-5">
                   {item.a}
                 </p>
               </div>

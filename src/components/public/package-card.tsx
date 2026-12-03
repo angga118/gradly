@@ -75,7 +75,7 @@ export function PackageCard({
       {pkg.duration ? <p className="mt-2 text-xs text-ink/55">Durasi {pkg.duration}</p> : null}
 
       <div className="mt-5 border-y border-ink/10 py-4">
-        <span className="font-serif text-3xl leading-none">{rupiah(pkg.basePrice + contributionFor(pkg.basePrice))}</span>
+        <span className="font-serif text-2xl leading-none sm:text-3xl">{rupiah(pkg.basePrice + contributionFor(pkg.basePrice))}</span>
         <p className="mt-1.5 text-xs text-ink/55">
           {pkg.kipkOnly
             ? "Khusus penerima KIP-K terverifikasi"

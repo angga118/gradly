@@ -137,7 +137,7 @@ export function Landing() {
               Subsidi hingga Rp 80.000 per paket
             </div>
 
-            <h1 className="mt-6 font-serif text-[2.5rem] leading-[1.04] sm:text-5xl lg:text-[3.75rem]">
+            <h1 className="mt-6 font-serif text-[2.125rem] leading-[1.06] sm:text-5xl lg:text-[3.75rem]">
               Foto wisuda yang hangat,
               <br className="hidden sm:block" />{" "}
               <span className="italic text-ink-soft">harga yang bersahabat</span>.
@@ -223,7 +223,7 @@ export function Landing() {
                   <p className="text-[0.7rem] uppercase tracking-[0.14em] text-ink/50">
                     Mulai dari
                   </p>
-                  <p className="mt-1 font-serif text-2xl leading-none">
+                  <p className="mt-1 font-serif text-xl leading-none sm:text-2xl">
                     {rupiah(harapan.basePrice + contributionFor(harapan.basePrice))}
                   </p>
                   <div className="mt-2">
@@ -375,13 +375,13 @@ export function Landing() {
               <div className="mt-6 grid grid-cols-2 gap-3 border-t border-ink/10 pt-6">
                 <div>
                   <p className="text-xs text-ink/50">Sudah tersalurkan</p>
-                  <p className="mt-1 font-serif text-xl">
+                  <p className="mt-1 font-serif text-lg sm:text-xl">
                     {rupiahShort(fund.distributed)}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-ink/50">Paket KIP-K</p>
-                  <p className="mt-1 font-serif text-xl">
+                  <p className="mt-1 font-serif text-lg sm:text-xl">
                     {harapan ? rupiah(harapan.basePrice + contributionFor(harapan.basePrice)) : "Belum tersedia"}
                   </p>
                 </div>

@@ -84,7 +84,7 @@ export default function AdminBooking() {
               type="button"
               onClick={() => setStatus(f.value)}
               className={cn(
-                "shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
+                "shrink-0 rounded-full border px-3.5 py-2 text-sm transition-colors",
                 active
                   ? "border-ink bg-ink text-paper"
                   : "border-ink/20 text-ink/65 hover:border-ink/40 hover:text-ink",

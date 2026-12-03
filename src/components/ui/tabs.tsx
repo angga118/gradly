@@ -74,7 +74,7 @@ export function Tabs({
         aria-label={label}
         onKeyDown={onKeyDown}
         className={cn(
-          "no-scrollbar flex gap-1 overflow-x-auto rounded-full border border-ink/10 bg-white/60 p-1",
+          "no-scrollbar flex gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-ink/10 bg-white/60 p-1",
           className,
         )}
       >
@@ -94,7 +94,7 @@ export function Tabs({
               tabIndex={active ? 0 : -1}
               onClick={() => onChange(tab.value)}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors",
+                "flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm transition-colors",
                 active ? "bg-ink text-paper" : "text-ink/65 hover:bg-ink/5 hover:text-ink",
               )}
             >

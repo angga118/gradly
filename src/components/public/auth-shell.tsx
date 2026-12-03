@@ -21,7 +21,7 @@ export function AuthShell({
   quote?: { text: string; name: string };
 }) {
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-16">
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-16">
       <aside className="relative hidden overflow-hidden rounded-[2rem] bg-ink p-10 text-paper lg:flex lg:flex-col lg:justify-between">
         <div
           className="pointer-events-none absolute inset-0 opacity-40"
@@ -57,7 +57,13 @@ export function AuthShell({
         ) : null}
       </aside>
 
-      <div className="mx-auto flex w-full max-w-md flex-col justify-center">{children}</div>
+      <div className="mx-auto flex w-full max-w-md flex-col justify-center">
+        <div className="mb-6 flex items-center gap-2 rounded-2xl border border-ink/10 bg-butter/40 px-4 py-3 text-sm text-ink/70 lg:hidden">
+          <Icon name="heart" size={16} className="shrink-0 text-ink/50" />
+          Subsidi SKTM & KIP-K hingga Rp 80.000 per paket.
+        </div>
+        {children}
+      </div>
     </div>
   );
 }

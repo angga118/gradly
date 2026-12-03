@@ -141,17 +141,21 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="rounded-full p-2 text-ink md:hidden"
+          className="-mr-1.5 rounded-full p-2.5 text-ink md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Buka menu"
           aria-expanded={open}
+          aria-controls="navigasi-mobile"
         >
           <Icon name={open ? "x" : "menu"} size={22} />
         </button>
       </div>
 
       {open ? (
-        <div className="border-t border-ink/10 bg-paper px-4 pb-5 pt-3 md:hidden">
+        <div
+          id="navigasi-mobile"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-ink/10 bg-paper px-4 pb-6 pt-3 md:hidden"
+        >
           <nav className="flex flex-col" aria-label="Navigasi mobile">
             {NAV.map((item) => (
               <Link
@@ -166,19 +170,33 @@ export function SiteHeader() {
           <div className="mt-3 flex flex-col gap-2 border-t border-ink/10 pt-4">
             {session ? (
               <>
-                <Button href={portalHome(session.role)} variant="secondary" size="sm">
+                <Link
+                  href="/notifikasi"
+                  className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-ink/80 transition-colors hover:bg-ink/5"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Icon name="bell" size={18} className="text-ink/55" />
+                    Notifikasi
+                  </span>
+                  {unread > 0 ? (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-semibold text-paper">
+                      {unread}
+                    </span>
+                  ) : null}
+                </Link>
+                <Button href={portalHome(session.role)} variant="secondary" size="md">
                   {session.role === "user" ? "Riwayat booking" : "Portal"}
                 </Button>
-                <Button variant="ghost" size="sm" onClick={logout}>
+                <Button variant="ghost" size="md" onClick={logout}>
                   Keluar
                 </Button>
               </>
             ) : (
               <>
-                <Button href="/masuk" variant="secondary" size="sm">
+                <Button href="/masuk" variant="secondary" size="md">
                   Masuk
                 </Button>
-                <Button href="/daftar" size="sm">
+                <Button href="/daftar" size="md">
                   Daftar
                 </Button>
               </>

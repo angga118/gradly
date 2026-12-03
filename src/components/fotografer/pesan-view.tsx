@@ -127,7 +127,7 @@ export default function PesanView() {
                   {threads.length}
                 </span>
               </div>
-              <div className="max-h-[640px] overflow-y-auto p-2">
+              <div className="max-h-[320px] overflow-y-auto p-2 lg:max-h-[640px]">
                 {loading && threads.length === 0 ? (
                   <p className="p-6 text-center text-sm text-ink/55">Memuat pesan…</p>
                 ) : threads.length === 0 ? (
@@ -176,7 +176,7 @@ export default function PesanView() {
               </div>
             </Card>
 
-            <Card className="flex min-h-[560px] flex-col overflow-hidden">
+            <Card className="flex min-h-[420px] flex-col overflow-hidden sm:min-h-[560px]">
               {selected ? (
                 <>
                   <div className="flex items-center gap-3 border-b border-ink/10 bg-gradient-to-br from-white/80 to-sage/20 px-5 py-4">

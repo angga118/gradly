@@ -17,7 +17,7 @@ export function AccountNav({ className }: { className?: string }) {
     <nav
       aria-label="Navigasi akun"
       className={cn(
-        "no-scrollbar flex gap-2 overflow-x-auto pb-1 md:flex-col md:gap-1.5 md:overflow-visible md:pb-0",
+        "no-scrollbar -mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1 md:mx-0 md:flex-col md:gap-1.5 md:overflow-visible md:px-0 md:pb-0",
         className,
       )}
     >

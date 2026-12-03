@@ -32,8 +32,8 @@ const columns = [
 export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-ink/10 bg-sage/40">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-        <div>
+      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-8 px-4 py-12 sm:gap-10 sm:px-6 sm:py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-ink/65">
             Jasa foto wisuda dengan program subsidi untuk pemegang SKTM dan
@@ -43,12 +43,12 @@ export function SiteFooter() {
         {columns.map((col) => (
           <div key={col.title}>
             <p className="text-sm font-semibold">{col.title}</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-1">
               {col.links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-ink/65 transition-colors hover:text-ink"
+                    className="inline-flex min-h-9 items-center text-sm text-ink/65 transition-colors hover:text-ink"
                   >
                     {link.label}
                   </Link>

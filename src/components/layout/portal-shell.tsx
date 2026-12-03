@@ -92,7 +92,10 @@ export function PortalShell({
             className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 w-72 border-r border-ink/10 bg-paper">
+          <aside
+            id="navigasi-portal"
+            className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto overscroll-contain border-r border-ink/10 bg-paper"
+          >
             {sidebar}
           </aside>
         </div>
@@ -105,6 +108,8 @@ export function PortalShell({
             className="rounded-full p-2 text-ink lg:hidden"
             onClick={() => setOpen(true)}
             aria-label="Buka menu portal"
+            aria-expanded={open}
+            aria-controls="navigasi-portal"
           >
             <Icon name="menu" size={22} />
           </button>
