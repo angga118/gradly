@@ -90,6 +90,7 @@ Tanpa kartu kredit. App di Vercel Hobby, database di Neon Free, upload privat di
 5. `vercel.json` memanggil `/api/cron/reminders` tiap 06:00 UTC; Vercel otomatis mengirim `Authorization: Bearer $CRON_SECRET`.
 
 Catatan:
+- Upload >4,5 MB (mis. foto portofolio) hanya bisa lewat driver `blob`: browser meminta token ke `/api/blob/upload` lalu mengunggah langsung ke Vercel Blob, karena body request fungsi Vercel dibatasi 4,5 MB. Driver `supabase`/`local` tetap memakai multipart dan terkena batas itu saat di Vercel.
 - `NEXT_PUBLIC_*` dan `CRON_SECRET` di-capture saat build — setelah mengubahnya, **redeploy**.
 - Neon Free tidur setelah ±5 menit idle (cold start); Supabase Free dijeda setelah 1 minggu tanpa aktivitas — aktifkan lagi lewat dashboard.
 - Kuota gratis: Neon 0,5 GB per project, Supabase 500 MB database + 1 GB file. Supabase Free membatasi 50 MB per unggahan, jadi foto portofolio di atas 50 MB akan gagal meski validasi aplikasi mengizinkan 100 MB.
