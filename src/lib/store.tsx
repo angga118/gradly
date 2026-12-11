@@ -11,6 +11,7 @@ import {
 } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { emptyStats } from "./stats";
+import { uploadDirect } from "./upload-client";
 import type {
   AppNotification,
   Booking,
@@ -462,37 +463,59 @@ export function GradlyProvider({ children }: { children: ReactNode }) {
 
   const attachPayment = useCallback<GradlyContextValue["attachPayment"]>(
     async (id, file) => {
-      const form = new FormData();
-      form.append("file", file);
-      const res = await sendForm<{ booking: Booking }>(
-        `/api/bookings/${id}/payment`,
-        form,
-      );
+      const key = await uploadDirect(file, "doc");
+      let res;
+      if (key) {
+        res = await sendJSON<{ booking: Booking }>(`/api/bookings/${id}/payment`, "POST", {
+          key,
+          name: file.name,
+        });
+      } else {
+        const form = new FormData();
+        form.append("file", file);
+        res = await sendForm<{ booking: Booking }>(`/api/bookings/${id}/payment`, form);
+      }
       if (res.ok && res.data?.booking) {
         const updated = res.data.booking;
         setBookings((prev) => prev.map((b) => (b.id === updated.id ? updated : b)));
       }
     },
-    [sendForm],
+    [sendForm, sendJSON],
   );
 
   const submitSubsidy = useCallback<GradlyContextValue["submitSubsidy"]>(async (input) => {
-    const form = new FormData();
-    form.append("docType", input.docType);
-    form.append("kelurahan", input.kelurahan);
-    form.append("address", input.address);
-    form.append("file", input.file);
-    const res = await sendForm<{ subsidyApplication: SubsidyApplication }>(
-      "/api/subsidy-applications",
-      form,
-    );
+    const key = await uploadDirect(input.file, "doc");
+    let res;
+    if (key) {
+      res = await sendJSON<{ subsidyApplication: SubsidyApplication }>(
+        "/api/subsidy-applications",
+        "POST",
+        {
+          docType: input.docType,
+          kelurahan: input.kelurahan,
+          address: input.address,
+          key,
+          name: input.file.name,
+        },
+      );
+    } else {
+      const form = new FormData();
+      form.append("docType", input.docType);
+      form.append("kelurahan", input.kelurahan);
+      form.append("address", input.address);
+      form.append("file", input.file);
+      res = await sendForm<{ subsidyApplication: SubsidyApplication }>(
+        "/api/subsidy-applications",
+        form,
+      );
+    }
     if (!res.ok || !res.data?.subsidyApplication) {
       throw new Error(res.error ?? "Gagal mengirim ajuan.");
     }
     const app = res.data.subsidyApplication;
     setSubsidyApplications((prev) => [app, ...prev]);
     return app;
-  }, [sendForm]);
+  }, [sendForm, sendJSON]);
 
   const reviewSubsidy = useCallback<GradlyContextValue["reviewSubsidy"]>(
     async (id, decision, reason) => {
@@ -533,21 +556,34 @@ export function GradlyProvider({ children }: { children: ReactNode }) {
   }, [sendJSON]);
 
   const addPortfolio = useCallback<GradlyContextValue["addPortfolio"]>(async (input) => {
-    const form = new FormData();
-    form.append("title", input.title);
-    form.append("packageName", input.packageName);
-    form.append("clientName", input.clientName);
-    form.append("location", input.location);
-    form.append("shotDate", input.shotDate);
-    form.append("tone", input.tone);
-    form.append("file", input.file);
-    const res = await sendForm<{ portfolio: PortfolioItem }>("/api/portfolio", form);
+    const fields = {
+      title: input.title,
+      packageName: input.packageName,
+      clientName: input.clientName,
+      location: input.location,
+      shotDate: input.shotDate,
+      tone: input.tone,
+    };
+    const key = await uploadDirect(input.file, "portfolio");
+    let res;
+    if (key) {
+      res = await sendJSON<{ portfolio: PortfolioItem }>("/api/portfolio", "POST", {
+        ...fields,
+        key,
+        name: input.file.name,
+      });
+    } else {
+      const form = new FormData();
+      for (const [name, value] of Object.entries(fields)) form.append(name, value);
+      form.append("file", input.file);
+      res = await sendForm<{ portfolio: PortfolioItem }>("/api/portfolio", form);
+    }
     if (!res.ok || !res.data?.portfolio) {
       throw new Error(res.error ?? "Gagal mengunggah foto.");
     }
     const item = res.data.portfolio;
     setPortfolio((prev) => [item, ...prev]);
-  }, [sendForm]);
+  }, [sendForm, sendJSON]);
 
   const removePortfolio = useCallback<GradlyContextValue["removePortfolio"]>(async (id) => {
     const res = await sendJSON<{ ok: boolean }>(`/api/portfolio/${id}`, "DELETE");

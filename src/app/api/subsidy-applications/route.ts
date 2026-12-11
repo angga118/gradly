@@ -2,7 +2,8 @@ import { requireUser } from "@/lib/auth-helpers"
 import { nextSubsidyId } from "@/lib/ids"
 import { prisma } from "@/lib/prisma"
 import { serializeSubsidy } from "@/lib/serializers"
-import { StorageError, deleteUpload, saveUpload } from "@/lib/storage"
+import { StorageError, deleteUpload, resolveUpload } from "@/lib/storage"
+import { readUploadInput } from "@/lib/upload-request"
 import { subsidySchema } from "@/lib/validators"
 
 const subsidyInclude = {
@@ -31,22 +32,20 @@ export async function POST(req: Request) {
   const guard = await requireUser()
   if ("response" in guard) return guard.response
 
-  let form: FormData
+  let input
   try {
-    form = await req.formData()
-  } catch {
-    return Response.json({ error: "Form tidak valid." }, { status: 400 })
-  }
-
-  const file = form.get("file")
-  if (!(file instanceof File)) {
-    return Response.json({ error: "Dokumen pendukung wajib diunggah." }, { status: 400 })
+    input = await readUploadInput(req)
+  } catch (err) {
+    if (err instanceof StorageError) {
+      return Response.json({ error: err.message }, { status: 400 })
+    }
+    throw err
   }
 
   const parsed = subsidySchema.safeParse({
-    docType: form.get("docType"),
-    kelurahan: form.get("kelurahan"),
-    address: form.get("address"),
+    docType: input.field("docType"),
+    kelurahan: input.field("kelurahan"),
+    address: input.field("address"),
   })
   if (!parsed.success) {
     return Response.json(
@@ -54,11 +53,11 @@ export async function POST(req: Request) {
       { status: 400 },
     )
   }
-  const input = parsed.data
+  const data = parsed.data
 
   let upload
   try {
-    upload = await saveUpload(file, { kind: "doc" })
+    upload = await resolveUpload(input.file, input.key, "doc", input.name)
   } catch (err) {
     if (err instanceof StorageError) {
       return Response.json({ error: err.message }, { status: 400 })
@@ -77,11 +76,11 @@ export async function POST(req: Request) {
         data: {
           id,
           userId: guard.user.id,
-          docType: input.docType,
+          docType: data.docType,
           docName: upload.name,
           fileKey: upload.key,
-          kelurahan: input.kelurahan,
-          address: input.address,
+          kelurahan: data.kelurahan,
+          address: data.address,
           status: "Menunggu review",
         },
         include: subsidyInclude,

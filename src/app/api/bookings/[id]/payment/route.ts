@@ -1,7 +1,8 @@
 import { requireUser } from "@/lib/auth-helpers"
 import { prisma } from "@/lib/prisma"
 import { serializeBooking } from "@/lib/serializers"
-import { StorageError, deleteUpload, saveUpload } from "@/lib/storage"
+import { StorageError, deleteUpload, resolveUpload } from "@/lib/storage"
+import { readUploadInput } from "@/lib/upload-request"
 
 const bookingInclude = {
   photographer: { select: { name: true } },
@@ -24,21 +25,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return Response.json({ error: "Forbidden" }, { status: 403 })
   }
 
-  let form: FormData
-  try {
-    form = await req.formData()
-  } catch {
-    return Response.json({ error: "Form tidak valid." }, { status: 400 })
-  }
-
-  const file = form.get("file")
-  if (!(file instanceof File)) {
-    return Response.json({ error: "Berkas bukti pembayaran wajib diunggah." }, { status: 400 })
-  }
-
   let upload
   try {
-    upload = await saveUpload(file, { kind: "doc" })
+    const input = await readUploadInput(req)
+    upload = await resolveUpload(input.file, input.key, "doc", input.name)
   } catch (err) {
     if (err instanceof StorageError) {
       return Response.json({ error: err.message }, { status: 400 })

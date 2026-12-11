@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Field, Input } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icons";
+import { uploadDirect } from "@/lib/upload-client";
 
 type Settings = {
   paymentBankName: string;
@@ -64,9 +65,19 @@ export default function PengaturanAdmin() {
     setError(null);
     setSaved(false);
     try {
-      const form = new FormData();
-      form.set("file", qrisFile.file);
-      const res = await fetch("/api/site-config/qris", { method: "POST", body: form });
+      const key = await uploadDirect(qrisFile.file, "qris");
+      let res: Response;
+      if (key) {
+        res = await fetch("/api/site-config/qris", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ key, name: qrisFile.file.name }),
+        });
+      } else {
+        const form = new FormData();
+        form.set("file", qrisFile.file);
+        res = await fetch("/api/site-config/qris", { method: "POST", body: form });
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Gagal mengunggah QRIS.");
       setSettings(data.settings);

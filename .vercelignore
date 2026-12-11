@@ -1,0 +1,6 @@
+# Jangan kirim berkas env lokal ke build Vercel — pakai Environment Variables project.
+.env
+.env.*
+# Upload dev (driver lokal) tidak perlu ikut ter-deploy.
+storage/
+.slim/
