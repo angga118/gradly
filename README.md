@@ -46,7 +46,8 @@ Semua variabel ada di `.env.example`; salin ke `.env` lalu isi sesuai kebutuhan 
 | `SUPABASE_URL` | URL project Supabase untuk Storage |
 | `SUPABASE_SECRET_KEY` | Kunci rahasia Supabase `sb_secret_...` (server-only; `service_role` lama masih diterima) |
 | `SUPABASE_BUCKET` | Nama bucket privat, default `gradly-private` |
-| `STORAGE_DRIVER` | `local` = simpan upload di `./storage/private` (dev tanpa Supabase); kosong = Supabase Storage |
+| `STORAGE_DRIVER` | `local` = `./storage/private` (dev), `blob` = Vercel Blob privat, `supabase` = bucket Supabase; kosong = otomatis (`blob` bila `BLOB_READ_WRITE_TOKEN` ada) |
+| `BLOB_READ_WRITE_TOKEN` | Token Vercel Blob; dibuat otomatis saat store dihubungkan ke project |
 | `AUTH_TRUST_HOST` | `true` saat mempercayai host/proxy di lingkungan lokal |
 | `APP_URL` | URL dasar aplikasi untuk tautan absolut (email, cron) |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Kredensial login Google; kosong = login Google nonaktif |
@@ -83,7 +84,7 @@ npm run smoke          # smoke test end-to-end; butuh dev server jalan + databas
 Tanpa kartu kredit. App di Vercel Hobby, database di Neon Free, upload privat di Supabase Free.
 
 1. **Neon** — buat project, salin dua connection string: **pooled** (`...-pooler...`, tambahkan `?pgbouncer=true`) untuk `DATABASE_URL`, dan yang **langsung** untuk `DATABASE_URL_UNPOOLED`.
-2. **Supabase** — buat project → Storage → bucket `gradly-private` dengan akses **Private**; Settings → API → salin kunci `sb_secret_...`; isi `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`.
+2. **Supabase** — buat project → Storage → bucket `gradly-private` dengan akses **Private**; Settings → API → salin kunci `sb_secret_...`; isi `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`. Alternatif tanpa akun Supabase: `vercel blob create-store <nama> --access private` — token `BLOB_READ_WRITE_TOKEN` otomatis terpasang dan driver `blob` aktif sendiri.
 3. **Vercel** — import repo GitHub, framework Next.js. Isi env: dua variabel Neon, `AUTH_SECRET` (`openssl rand -base64 32`), `AUTH_TRUST_HOST=true`, `APP_URL=https://<project>.vercel.app`, tiga variabel Supabase, `CRON_SECRET` (`openssl rand -hex 32`), dan `NEXT_PUBLIC_*` untuk kontak/rekening. `RESEND_API_KEY` opsional.
 4. Deploy, lalu dari mesin lokal dengan env yang sama jalankan `npx prisma migrate deploy` dan `npm run db:seed`.
 5. `vercel.json` memanggil `/api/cron/reminders` tiap 06:00 UTC; Vercel otomatis mengirim `Authorization: Bearer $CRON_SECRET`.

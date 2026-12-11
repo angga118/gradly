@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto"
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises"
 import { join, resolve, sep } from "node:path"
 import { createClient, type SupabaseClient } from "@supabase/supabase-js"
+import { del, get, put } from "@vercel/blob"
 
 export type StoredFile = { key: string; name: string; sizeKb: number }
 
@@ -65,10 +66,19 @@ function isValidKey(key: string): boolean {
 }
 
 /**
- * `STORAGE_DRIVER=local` stores uploads on disk (dev / self-hosting); the default
- * keeps them in the private Supabase bucket. `/storage` is gitignored.
+ * Pilih backend penyimpanan:
+ * - `local` → `./storage/private` (dev tanpa layanan eksternal, gitignored)
+ * - `blob`  → Vercel Blob privat (otomatis bila `BLOB_READ_WRITE_TOKEN` ada)
+ * - `supabase` → bucket privat Supabase (default lama)
  */
-const useLocal = process.env.STORAGE_DRIVER === "local"
+type Driver = "local" | "blob" | "supabase"
+const configured = process.env.STORAGE_DRIVER
+const driver: Driver =
+  configured === "local" || configured === "blob" || configured === "supabase"
+    ? configured
+    : process.env.BLOB_READ_WRITE_TOKEN
+      ? "blob"
+      : "supabase"
 const LOCAL_DIR = resolve(process.cwd(), "storage", "private")
 
 function localPath(key: string): string | null {
@@ -86,7 +96,7 @@ function storageFailure(action: string, message: string): StorageError {
   const unreachable = /fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN/i.test(message)
   return new StorageError(
     unreachable
-      ? "Penyimpanan berkas tidak dapat dihubungi. Periksa SUPABASE_URL dan pastikan project Supabase aktif."
+      ? "Penyimpanan berkas tidak dapat dihubungi. Periksa konfigurasi storage (SUPABASE_URL / BLOB_READ_WRITE_TOKEN)."
       : `Gagal ${action}: ${message}`,
     "storage_error",
   )
@@ -116,10 +126,23 @@ export async function saveUpload(
   const key = `${randomUUID()}.${ext}`
   const bytes = Buffer.from(await file.arrayBuffer())
 
-  if (useLocal) {
+  if (driver === "local") {
     try {
       await mkdir(LOCAL_DIR, { recursive: true })
       await writeFile(join(LOCAL_DIR, key), bytes)
+    } catch (err) {
+      throw storageFailure("menyimpan berkas", (err as Error).message)
+    }
+    return {
+      key,
+      name: file.name,
+      sizeKb: Math.max(1, Math.ceil(file.size / 1024)),
+    }
+  }
+
+  if (driver === "blob") {
+    try {
+      await put(key, bytes, { access: "private", contentType: file.type, addRandomSuffix: false })
     } catch (err) {
       throw storageFailure("menyimpan berkas", (err as Error).message)
     }
@@ -148,7 +171,7 @@ export async function saveUpload(
 export async function readUpload(
   key: string,
 ): Promise<{ data: ArrayBuffer; size: number; contentType: string } | null> {
-  if (useLocal) {
+  if (driver === "local") {
     const path = localPath(key)
     if (!path) return null
     try {
@@ -161,6 +184,22 @@ export async function readUpload(
       }
     } catch {
       return null
+    }
+  }
+
+  if (driver === "blob") {
+    if (!isValidKey(key)) return null
+    try {
+      const result = await get(key, { access: "private" })
+      if (!result || result.statusCode !== 200) return null
+      const bytes = Buffer.from(await new Response(result.stream).arrayBuffer())
+      return {
+        data: toArrayBuffer(bytes),
+        size: bytes.byteLength,
+        contentType: MIME_BY_EXT[key.split(".").pop()?.toLowerCase() ?? ""] || result.blob.contentType,
+      }
+    } catch (err) {
+      throw storageFailure("membaca berkas", (err as Error).message)
     }
   }
 
@@ -182,12 +221,22 @@ export async function readUpload(
 }
 
 export async function deleteUpload(key: string): Promise<void> {
-  if (useLocal) {
+  if (driver === "local") {
     const path = localPath(key)
     if (!path) return
     await unlink(path).catch(() => {
       /* already gone — idempotent */
     })
+    return
+  }
+
+  if (driver === "blob") {
+    if (!isValidKey(key)) return
+    try {
+      await del(key)
+    } catch (err) {
+      throw storageFailure("menghapus berkas", (err as Error).message)
+    }
     return
   }
 
