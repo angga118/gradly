@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto"
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises"
+import { join, resolve, sep } from "node:path"
 import { createClient, type SupabaseClient } from "@supabase/supabase-js"
 
 export type StoredFile = { key: string; name: string; sizeKb: number }
@@ -62,6 +64,34 @@ function isValidKey(key: string): boolean {
   return SAFE_KEY.test(key) && !key.includes("..")
 }
 
+/**
+ * `STORAGE_DRIVER=local` stores uploads on disk (dev / self-hosting); the default
+ * keeps them in the private Supabase bucket. `/storage` is gitignored.
+ */
+const useLocal = process.env.STORAGE_DRIVER === "local"
+const LOCAL_DIR = resolve(process.cwd(), "storage", "private")
+
+function localPath(key: string): string | null {
+  if (!isValidKey(key)) return null
+  const path = resolve(LOCAL_DIR, key)
+  return path.startsWith(LOCAL_DIR + sep) ? path : null
+}
+
+function toArrayBuffer(bytes: Buffer): ArrayBuffer {
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
+}
+
+/** Supabase reports network failures as "fetch failed" — usually a dead project or a wrong URL. */
+function storageFailure(action: string, message: string): StorageError {
+  const unreachable = /fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN/i.test(message)
+  return new StorageError(
+    unreachable
+      ? "Penyimpanan berkas tidak dapat dihubungi. Periksa SUPABASE_URL dan pastikan project Supabase aktif."
+      : `Gagal ${action}: ${message}`,
+    "storage_error",
+  )
+}
+
 export async function saveUpload(
   file: File,
   opts: { kind: keyof typeof LIMITS },
@@ -86,12 +116,26 @@ export async function saveUpload(
   const key = `${randomUUID()}.${ext}`
   const bytes = Buffer.from(await file.arrayBuffer())
 
+  if (useLocal) {
+    try {
+      await mkdir(LOCAL_DIR, { recursive: true })
+      await writeFile(join(LOCAL_DIR, key), bytes)
+    } catch (err) {
+      throw storageFailure("menyimpan berkas", (err as Error).message)
+    }
+    return {
+      key,
+      name: file.name,
+      sizeKb: Math.max(1, Math.ceil(file.size / 1024)),
+    }
+  }
+
   const { error } = await privateBucket().upload(key, bytes, {
     contentType: file.type,
     upsert: false,
   })
   if (error) {
-    throw new StorageError(`Gagal menyimpan berkas: ${error.message}`, "storage_error")
+    throw storageFailure("menyimpan berkas", error.message)
   }
 
   return {
@@ -104,11 +148,27 @@ export async function saveUpload(
 export async function readUpload(
   key: string,
 ): Promise<{ data: ArrayBuffer; size: number; contentType: string } | null> {
+  if (useLocal) {
+    const path = localPath(key)
+    if (!path) return null
+    try {
+      const bytes = await readFile(path)
+      const ext = key.split(".").pop()?.toLowerCase() ?? ""
+      return {
+        data: toArrayBuffer(bytes),
+        size: bytes.byteLength,
+        contentType: MIME_BY_EXT[ext] || "application/octet-stream",
+      }
+    } catch {
+      return null
+    }
+  }
+
   if (!isValidKey(key)) return null
 
   const { data, error } = await privateBucket().download(key)
   if (error) {
-    throw new StorageError(`Gagal membaca berkas: ${error.message}`, "storage_error")
+    throw storageFailure("membaca berkas", error.message)
   }
   if (!data) return null
 
@@ -122,10 +182,19 @@ export async function readUpload(
 }
 
 export async function deleteUpload(key: string): Promise<void> {
+  if (useLocal) {
+    const path = localPath(key)
+    if (!path) return
+    await unlink(path).catch(() => {
+      /* already gone — idempotent */
+    })
+    return
+  }
+
   if (!isValidKey(key)) return
 
   const { error } = await privateBucket().remove([key])
   if (error) {
-    throw new StorageError(`Gagal menghapus berkas: ${error.message}`, "storage_error")
+    throw storageFailure("menghapus berkas", error.message)
   }
 }

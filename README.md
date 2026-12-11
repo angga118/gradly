@@ -46,6 +46,7 @@ Semua variabel ada di `.env.example`; salin ke `.env` lalu isi sesuai kebutuhan 
 | `SUPABASE_URL` | URL project Supabase untuk Storage |
 | `SUPABASE_SECRET_KEY` | Kunci rahasia Supabase `sb_secret_...` (server-only; `service_role` lama masih diterima) |
 | `SUPABASE_BUCKET` | Nama bucket privat, default `gradly-private` |
+| `STORAGE_DRIVER` | `local` = simpan upload di `./storage/private` (dev tanpa Supabase); kosong = Supabase Storage |
 | `AUTH_TRUST_HOST` | `true` saat mempercayai host/proxy di lingkungan lokal |
 | `APP_URL` | URL dasar aplikasi untuk tautan absolut (email, cron) |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Kredensial login Google; kosong = login Google nonaktif |
