@@ -175,7 +175,7 @@ export async function readUpload(
     const path = localPath(key)
     if (!path) return null
     try {
-      const bytes = await readFile(path)
+      const bytes = await readFile(/* turbopackIgnore: true */ path)
       const ext = key.split(".").pop()?.toLowerCase() ?? ""
       return {
         data: toArrayBuffer(bytes),
